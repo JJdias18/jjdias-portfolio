@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/' # where package.json lives
+    schedule:
+      interval: 'weekly'
+    commit-message:
+      prefix: 'chore(deps)' # keeps Dependabot's commits in Conventional Commits format
+    groups:
+      npm-minor-and-patch: # group name (you choose it)
+        update-types:
+          - 'minor'
+          - 'patch'
+    ignore:
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'vitest'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'wrangler'
+  - package-ecosystem: 'github-actions'
+    directory: '/' # location of .github/workflows
+    schedule:
+      interval: 'weekly'
+    commit-message:
+      prefix: 'ci'
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - 'minor'
+          - 'patch'
