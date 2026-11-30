@@ -4,6 +4,7 @@ import { Chip } from '@/components/ui/Chip';
 import { Mark } from '@/components/ui/Mark';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { StatusPill } from '@/components/ui/StatusPill';
+import { cx } from '@/lib/cx';
 
 /**
  * Development-only reference of the design system (palette, type, components).
@@ -23,11 +24,13 @@ const SWATCHES = [
   { token: 'secondary', use: 'Dim line under neon' },
 ] as const;
 
+// Utility classes, not var(--radius-*): `@theme inline` inlines theme values into the
+// utilities instead of emitting them as CSS variables.
 const RADII = [
-  { token: 'control', use: 'Buttons, inputs' },
-  { token: 'card', use: 'Cards, form' },
-  { token: 'frame', use: 'Preview frames' },
-  { token: 'chip', use: 'Chips' },
+  { token: 'control', className: 'rounded-control', use: 'Buttons, inputs' },
+  { token: 'card', className: 'rounded-card', use: 'Cards, form' },
+  { token: 'frame', className: 'rounded-frame', use: 'Preview frames' },
+  { token: 'chip', className: 'rounded-chip', use: 'Chips' },
 ] as const;
 
 type SwatchToken = (typeof SWATCHES)[number]['token'];
@@ -156,12 +159,9 @@ export function StyleguidePage() {
 
       <Section index={4} title="Radii & surfaces">
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {RADII.map(({ token, use }) => (
+          {RADII.map(({ token, className, use }) => (
             <li key={token} className="flex flex-col gap-2">
-              <span
-                className="h-20 border border-line bg-surface bg-dots"
-                style={{ borderRadius: `var(--radius-${token})` }}
-              />
+              <span className={cx('h-20 border border-line bg-surface bg-dots', className)} />
               <span className="font-mono text-label text-text">{token}</span>
               <span className="text-label text-muted">{use}</span>
             </li>
