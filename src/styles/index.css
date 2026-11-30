@@ -1,3 +1,2 @@
 @import 'tailwindcss';
-
-/* Design tokens (theme.css) and self-hosted fonts are added in the design-system phase. */
+@import './fonts.css';
