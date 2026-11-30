@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "jjdias-portfolio",
+  "compatibility_date": "2026-11-23",
+  // Static assets only for now. The /api/* Worker (main, run_worker_first, D1)
+  // is added in the backend phase.
+  "assets": {
+    "not_found_handling": "single-page-application",
+  },
+}
