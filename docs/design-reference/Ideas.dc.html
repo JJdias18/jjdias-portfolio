@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion ideas from diegogomes.nl</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0909}
+.root{--bg:#0B0909;--surface:#141011;--raise:#1C1617;--line:#2E2425;--text:#F4EFEF;--muted:#AFA3A4;--primary:#A3001C;--neon:#FF1F3D;--accent:#FF5A6A;--on:#FFFFFF}
+.mono{font-family:'IBM Plex Mono',monospace}.disp{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-0.01em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn-p{background:var(--primary);color:var(--on);border:0}.btn-s{background:transparent;border:1px solid var(--line);color:var(--text)}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.mq{display:flex;width:max-content;animation:mq 24s linear infinite}.mq-r{animation-direction:reverse}@keyframes mq{to{transform:translateX(-50%)}}
+.outline{color:transparent;-webkit-text-stroke:1px var(--muted)}
+.scroll::-webkit-scrollbar{width:6px}.scroll::-webkit-scrollbar-thumb{background:#2E2425;border-radius:3px}
+@media (prefers-reduced-motion:reduce){.mq,.blink{animation:none}}
+</style>
+</helmet>
+<div class="root" style="width: 1440px; height: 2950px; box-sizing: border-box; padding: 72px 80px; background: var(--bg); color: var(--text); font-family: 'Archivo', sans-serif; display: flex; flex-direction: column; gap: 48px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; border-bottom: 1px solid var(--line); padding-bottom: 32px">
+<div>
+<span class="mono" style="font-size: 12px; letter-spacing: 0.14em; color: var(--accent)">MOTION IDEAS · DECIDED</span>
+<h1 class="disp" style="margin: 14px 0 0; font-size: 60px; line-height: 1">Seven ideas<span style="color: var(--accent)">.</span></h1>
+</div>
+<p style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted)">Each tile is a working demo. Open it in Play or full view to scroll, hover and click. Effort and impact are estimates for building it in the real site.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+
+<section style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="font-size: 13px; color: var(--accent)">01</span><span style="font-size: 18px; font-weight: 700">Terminal intro</span><span class="mono" style="padding: 3px 8px; border-radius: 4px; font-size: 11px; letter-spacing: 0.08em; border: 1px solid var(--line); color: var(--muted)">NO</span></div>
+<span class="mono" style="font-size: 11px; color: var(--muted)">EFFORT LOW · IMPACT HIGH</span>
+</div>
+<div style="position: relative; height: 360px; background: #070606; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<div class="mono" style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+<sc-for list="{{termLines}}" as="ln" hint-placeholder-count="4">
+<span style="color: {{ln.color}}; white-space: pre">{{ln.text}}</span>
+</sc-for>
+<sc-if value="{{typing}}" hint-placeholder-val="{{ true }}"><span class="blink" style="width: 9px; height: 17px; background: var(--accent)"></span></sc-if>
+</div>
+<sc-if value="{{reveal}}" hint-placeholder-val="{{ false }}">
+<div>
+<div class="disp" style="font-size: 46px; line-height: 0.95">José Joaquín<br>Dias<span style="color: var(--accent)">.</span></div>
+<span class="mono" style="display: block; margin-top: 10px; font-size: 13px; color: var(--accent)">software developer · costa rica</span>
+</div>
+</sc-if>
+<div style="position: absolute; top: 20px; right: 20px; display: flex; gap: 8px">
+<button class="btn btn-s" onClick="{{skipIntro}}">Skip →</button>
+<button class="btn btn-s" onClick="{{replayIntro}}">Replay</button>
+</div>
+</div>
+<p style="margin: 0; padding: 16px 24px 20px; font-size: 14px; line-height: 1.6; color: var(--muted)">Replaces Diego's intro film with a developer's version: a few commands type out and reveal your name. Under 2.5 s, skippable, only on the first visit.</p>
+</section>
+
+<section style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="font-size: 13px; color: var(--accent)">02</span><span style="font-size: 18px; font-weight: 700">Live section HUD</span><span class="mono" style="padding: 3px 8px; border-radius: 4px; font-size: 11px; letter-spacing: 0.08em; background: var(--primary); color: var(--on)">YES</span></div>
+<span class="mono" style="font-size: 11px; color: var(--muted)">EFFORT LOW · IMPACT MEDIUM</span>
+</div>
+<div onScroll="{{hudScroll}}" class="scroll" style="position: relative; height: 360px; overflow-y: auto; background: var(--bg)">
+<div style="height: 240px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line)"><span class="disp" style="font-size: 40px">Hero</span></div>
+<div style="height: 240px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); background: var(--surface)"><span class="disp" style="font-size: 40px">Work</span></div>
+<div style="height: 240px; display: flex; align-items: center; justify-content: center"><span class="disp" style="font-size: 40px">About</span></div>
+<div class="mono" style="position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; font-size: 11px; letter-spacing: 0.1em; color: var(--muted); border-top: 1px solid var(--line); background: rgba(11,9,9,0.88)">
+<span style="color: var(--text)">{{hudLabel}}</span>
+<span style="flex: 1; height: 2px; background: var(--line); position: relative"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{hudWidth}}; background: var(--neon); box-shadow: 0 0 8px var(--neon)"></span></span>
+<span>CR 9.93N 84.08W</span>
+</div>
+</div>
+<p style="margin: 0; padding: 16px 24px 20px; font-size: 14px; line-height: 1.6; color: var(--muted)">Scroll inside the box. The bottom bar names the section you are in and fills a progress line, like Diego's "07 / 08 — ABOUT" with coordinates. Use your city's coordinates.</p>
+</section>
+
+<section style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="font-size: 13px; color: var(--accent)">03</span><span style="font-size: 18px; font-weight: 700">Crosshair cursor + selection frames</span><span class="mono" style="padding: 3px 8px; border-radius: 4px; font-size: 11px; letter-spacing: 0.08em; border: 1px solid var(--line); color: var(--muted)">NO</span></div>
+<span class="mono" style="font-size: 11px; color: var(--muted)">EFFORT MEDIUM · IMPACT HIGH</span>
+</div>
+<div onMouseMove="{{cursorMove}}" onMouseEnter="{{cursorEnter}}" onMouseLeave="{{cursorLeave}}" style="position: relative; height: 360px; overflow: hidden; background: var(--bg); cursor: none; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: 62%; height: 62%; border-radius: 6px; background: var(--raise); display: flex; align-items: center; justify-content: center">
+<span class="mono" style="font-size: 11px; color: var(--muted)">[project screenshot]</span>
+<sc-if value="{{hover}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; inset: -6px; border: 1px solid var(--accent)"></span>
+<span style="position: absolute; top: -10px; left: -10px; width: 8px; height: 8px; background: var(--text)"></span>
+<span style="position: absolute; top: -10px; right: -10px; width: 8px; height: 8px; background: var(--text)"></span>
+<span style="position: absolute; bottom: -10px; left: -10px; width: 8px; height: 8px; background: var(--text)"></span>
+<span style="position: absolute; bottom: -10px; right: -10px; width: 8px; height: 8px; background: var(--text)"></span>
+<span class="mono" style="position: absolute; bottom: -34px; left: 50%; transform: translateX(-50%); padding: 3px 8px; background: var(--primary); color: var(--on); font-size: 11px; white-space: nowrap">{{dims}}</span>
+</sc-if>
+</div>
+<sc-if value="{{showCross}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; top: 0; bottom: 0; left: {{cx}}; width: 1px; background: rgba(255,90,106,0.35); pointer-events: none"></span>
+<span style="position: absolute; left: 0; right: 0; top: {{cy}}; height: 1px; background: rgba(255,90,106,0.35); pointer-events: none"></span>
+<span class="mono" style="position: absolute; left: {{lx}}; top: {{ly}}; font-size: 10px; color: var(--text); white-space: nowrap; pointer-events: none">{{coords}}</span>
+</sc-if>
+</div>
+<p style="margin: 0; padding: 16px 24px 20px; font-size: 14px; line-height: 1.6; color: var(--muted)">Hover the box. The cursor becomes a crosshair with live X/Y, and the screenshot gets a Figma-style selection frame whose size counts up from 0 × 0. Desktop only; phones keep the normal behavior.</p>
+</section>
+
+<section style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="font-size: 13px; color: var(--accent)">04</span><span style="font-size: 18px; font-weight: 700">Pinned project story</span><span class="mono" style="padding: 3px 8px; border-radius: 4px; font-size: 11px; letter-spacing: 0.08em; border: 1px solid var(--line); color: var(--muted)">NO</span></div>
+<span class="mono" style="font-size: 11px; color: var(--muted)">EFFORT HIGH · IMPACT HIGH</span>
+</div>
+<div onScroll="{{stickyScroll}}" class="scroll" style="height: 360px; overflow-y: auto; background: var(--bg)">
+<div style="display: flex; gap: 20px; padding: 0 20px">
+<div style="flex: 1; display: flex; flex-direction: column">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="3">
+<div style="height: 300px; display: flex; flex-direction: column; justify-content: center; gap: 8px; opacity: {{st.opacity}}">
+<span class="mono" style="font-size: 12px; color: var(--accent)">{{st.num}}</span>
+<span style="font-size: 22px; font-weight: 700">{{st.title}}</span>
+<span style="font-size: 13px; line-height: 1.5; color: var(--muted)">{{st.text}}</span>
+</div>
+</sc-for>
+<div style="height: 60px"></div>
+</div>
+<div style="flex: 1.3">
+<div style="position: sticky; top: 30px; height: 300px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column">
+<div style="height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--raise)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--line)"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--line)"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--line)"></span></div>
+<div style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="width: {{stepBar}}; height: 14px; border-radius: 4px; background: var(--accent); transition: width .5s"></span>
+<span style="flex: 1; border-radius: 6px; background: {{stepFill}}; transition: background .5s"></span>
+<span class="mono" style="font-size: 10px; color: var(--muted)">{{stepScreen}}</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 0; padding: 16px 24px 20px; font-size: 14px; line-height: 1.6; color: var(--muted)">Scroll inside the box. The preview stays pinned while the text steps through problem, key feature and result, and the screen changes with each step, like Diego's Earbuds case. Needs 3 screenshots per project.</p>
+</section>
+
+<section style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="font-size: 13px; color: var(--accent)">05</span><span style="font-size: 18px; font-weight: 700">Manifesto with a switch</span><span class="mono" style="padding: 3px 8px; border-radius: 4px; font-size: 11px; letter-spacing: 0.08em; border: 1px solid var(--line); color: var(--muted)">NO</span></div>
+<span class="mono" style="font-size: 11px; color: var(--muted)">EFFORT LOW · IMPACT MEDIUM</span>
+</div>
+<div style="height: 360px; background: var(--bg); padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+<span class="disp" style="font-size: 34px; line-height: 1.05; color: var(--muted)">Frameworks change</span>
+<span class="disp" style="font-size: 34px; line-height: 1.05; color: var(--muted)">every month.</span>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<span class="disp" style="font-size: 34px; line-height: 1.05; opacity: {{lockOpacity}}; transition: opacity .3s">Fundamentals</span>
+<button onClick="{{toggleLock}}" class="mono" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 11px; letter-spacing: 0.1em; cursor: pointer">
+<span style="position: relative; width: 38px; height: 20px; border-radius: 999px; background: {{switchBg}}; transition: background .3s"><span style="position: absolute; top: 2px; left: {{knobLeft}}; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; transition: left .3s"></span></span>{{lockLabel}}</button>
+</div>
+<span class="disp" style="font-size: 34px; line-height: 1.05">don't<span style="color: var(--accent)">.</span></span>
+</div>
+<p style="margin: 0; padding: 16px 24px 20px; font-size: 14px; line-height: 1.6; color: var(--muted)">Click the switch. A short statement section between Work and About, adapted from Diego's "The tools change every week. Taste doesn't." The copy has to be yours to work.</p>
+</section>
+
+<section style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="font-size: 13px; color: var(--accent)">06</span><span style="font-size: 18px; font-weight: 700">Stack marquee</span><span class="mono" style="padding: 3px 8px; border-radius: 4px; font-size: 11px; letter-spacing: 0.08em; border: 1px solid var(--line); color: var(--muted)">NO → STACK CROWN</span></div>
+<span class="mono" style="font-size: 11px; color: var(--muted)">EFFORT LOW · IMPACT LOW–MEDIUM</span>
+</div>
+<div style="height: 360px; background: var(--bg); display: flex; flex-direction: column; justify-content: center; gap: 18px; overflow: hidden">
+<div class="mq">
+<sc-for list="{{stackLoop}}" as="w" hint-placeholder-count="12">
+<span class="disp" style="font-size: 54px; line-height: 1; padding: 0 22px; white-space: nowrap">{{w}}<span style="color: var(--neon); margin-left: 44px">/</span></span>
+</sc-for>
+</div>
+<div class="mq mq-r">
+<sc-for list="{{stackLoop}}" as="w" hint-placeholder-count="12">
+<span class="disp outline" style="font-size: 54px; line-height: 1; padding: 0 22px; white-space: nowrap">{{w}}<span style="margin-left: 44px">/</span></span>
+</sc-for>
+</div>
+</div>
+<p style="margin: 0; padding: 16px 24px 20px; font-size: 14px; line-height: 1.6; color: var(--muted)">Two endless rows of your stack moving in opposite directions, like Diego's repeated disciplines strip. Easy to build, but common on portfolios: use it once, at most.</p>
+</section>
+
+<section style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="font-size: 13px; color: var(--accent)">07</span><span style="font-size: 18px; font-weight: 700">Decoding titles</span><span class="mono" style="padding: 3px 8px; border-radius: 4px; font-size: 11px; letter-spacing: 0.08em; background: var(--primary); color: var(--on)">YES · LABELS ONLY</span></div>
+<span class="mono" style="font-size: 11px; color: var(--muted)">EFFORT LOW · IMPACT MEDIUM</span>
+</div>
+<div onMouseEnter="{{replayScramble}}" style="height: 360px; background: var(--bg); padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="mono" style="padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; color: var(--accent)">01</span><span class="mono" style="font-size: 13px; letter-spacing: 0.14em; white-space: pre">{{scrLabel}}</span></div>
+<span class="disp" style="font-size: 48px; line-height: 0.95; white-space: pre">{{scrTitle}}</span>
+<div><button class="btn btn-s" onClick="{{replayScramble}}">Replay</button></div>
+</div>
+<p style="margin: 0; padding: 16px 24px 20px; font-size: 14px; line-height: 1.6; color: var(--muted)">Hover the box or press Replay. Titles resolve from random characters as they enter the screen. My own idea, not from Diego's site: it fits a developer's portfolio.</p>
+</section>
+
+<section style="background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<span class="mono" style="font-size: 13px; letter-spacing: 0.14em; color: var(--accent)">ALREADY IN THE MOCKUP</span>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: var(--muted)">
+<li><span style="color: var(--text)">Rolling button labels</span> on hover.</li>
+<li><span style="color: var(--text)">Bottom HUD</span> with a live session clock.</li>
+<li><span style="color: var(--text)">Cursor-tilted project previews</span> and the curved app gallery.</li>
+<li><span style="color: var(--text)">Neon diagonal dividers</span> with a light pulse.</li>
+<li><span style="color: var(--text)">Red perspective grid</span> in the hero.</li>
+</ul>
+<span class="mono" style="font-size: 13px; letter-spacing: 0.14em; color: var(--accent); margin-top: 12px">NOT RECOMMENDED</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)"><span style="color: var(--text)">Sound toggle:</span> audio on portfolios tends to annoy and adds accessibility work for little gain.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)"><span style="color: var(--text)">Too many at once:</span> pick 3 or 4. Each one costs load time and attention; the projects must stay the focus.</p>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2950}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tick: 0, tStart: 0, scrStart: 0, hover: false, mx: -1, my: -1, dimT: 0, hudIdx: 0, hudPct: 0, step: 0, locked: true };
+  }
+  componentDidMount() {
+    this.iv = setInterval(() => {
+      const s = this.state;
+      this.setState({ tick: s.tick + 1, dimT: s.hover ? Math.min(s.dimT + 1, 18) : 0 });
+    }, 70);
+  }
+  componentWillUnmount() {
+    clearInterval(this.iv);
+  }
+  renderVals() {
+    const s = this.state;
+    const pad4 = (v) => ('0000' + Math.max(0, Math.round(v))).slice(-4);
+    const lines = ['$ git clone jjdias.com', '$ npm install', '  added 214 packages in 2.1s', '$ npm run dev', '  VITE ready in 312 ms', '  ➜  Local: https://jjdias.com/'];
+    const tt = (s.tick - s.tStart) % 130;
+    const shown = Math.min(lines.length, Math.floor(tt / 8));
+    const reveal = tt >= lines.length * 8 + 6;
+    const pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>[]';
+    const scr = (text, offset) => {
+      const st = s.tick - s.scrStart - offset;
+      return text.split('').map((c, i) => (c === ' ' ? ' ' : (st > i * 2 + 4 ? c : pool[Math.floor(Math.random() * pool.length)]))).join('');
+    };
+    const e = 1 - Math.pow(1 - s.dimT / 18, 3);
+    const names = ['HERO', 'WORK', 'ABOUT'];
+    const stepsData = [
+      { num: '01 · PROBLEM', title: 'What was broken', text: '[The problem the project solves and for whom.]' },
+      { num: '02 · KEY FEATURE', title: 'What I built', text: '[The main feature, with the screenshot that shows it.]' },
+      { num: '03 · RESULT', title: 'What changed', text: '[The outcome, ideally with a number.]' }
+    ];
+    const stack = ['React', 'TypeScript', 'Python', 'Cloudflare', 'Tailwind', 'Git'];
+    return {
+      termLines: lines.slice(0, shown).map((l) => ({ text: l, color: l.indexOf('$') === 0 ? 'var(--text)' : 'var(--muted)' })),
+      typing: !reveal,
+      reveal: reveal,
+      skipIntro: () => this.setState({ tStart: this.state.tick - (lines.length * 8 + 6) }),
+      replayIntro: () => this.setState({ tStart: this.state.tick }),
+      hudLabel: '0' + (s.hudIdx + 1) + ' / 03 — ' + names[s.hudIdx],
+      hudWidth: Math.round(s.hudPct * 100) + '%',
+      hudScroll: (ev) => {
+        const el = ev.currentTarget;
+        const max = el.scrollHeight - el.clientHeight;
+        this.setState({ hudIdx: Math.min(2, Math.floor((el.scrollTop + 120) / 240)), hudPct: max > 0 ? el.scrollTop / max : 0 });
+      },
+      hover: s.hover,
+      showCross: s.mx >= 0,
+      cx: s.mx + 'px',
+      cy: s.my + 'px',
+      lx: (s.mx + 12) + 'px',
+      ly: (s.my + 12) + 'px',
+      coords: 'X ' + pad4(s.mx) + '  Y ' + pad4(s.my),
+      dims: Math.round(1440 * e) + ' × ' + Math.round(900 * e),
+      cursorMove: (ev) => {
+        const r = ev.currentTarget.getBoundingClientRect();
+        this.setState({ mx: ev.clientX - r.left, my: ev.clientY - r.top });
+      },
+      cursorEnter: () => this.setState({ hover: true }),
+      cursorLeave: () => this.setState({ hover: false, mx: -1, my: -1 }),
+      steps: stepsData.map((d, i) => ({ num: d.num, title: d.title, text: d.text, opacity: i === s.step ? 1 : 0.3 })),
+      stepBar: ['30%', '55%', '80%'][s.step],
+      stepFill: ['#1C1617', 'color-mix(in srgb, #A3001C 22%, #1C1617)', 'color-mix(in srgb, #A3001C 40%, #1C1617)'][s.step],
+      stepScreen: ['[screenshot · problem]', '[screenshot · key feature]', '[screenshot · result]'][s.step],
+      stickyScroll: (ev) => this.setState({ step: Math.min(2, Math.floor((ev.currentTarget.scrollTop + 120) / 300)) }),
+      lockOpacity: s.locked ? 1 : 0.25,
+      switchBg: s.locked ? 'var(--primary)' : 'var(--line)',
+      knobLeft: s.locked ? '20px' : '2px',
+      lockLabel: s.locked ? 'FUNDAMENTALS · LOCKED' : 'UNLOCKED',
+      toggleLock: () => this.setState({ locked: !this.state.locked }),
+      stackLoop: stack.concat(stack),
+      scrLabel: scr('SELECTED WORK', 0),
+      scrTitle: scr('Selected work', 6).toUpperCase(),
+      replayScramble: () => this.setState({ scrStart: this.state.tick })
+    };
+  }
+}
+</script>
+</body>
+</html>
