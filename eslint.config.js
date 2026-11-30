@@ -7,6 +7,10 @@ import { reactRefresh } from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+// Matches hex colours (#fff, #A3001C, bg-[#fff]) and rgb()/hsl() literals in strings.
+const COLOR_LITERAL =
+  '/(^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$)|(\\[#[0-9a-fA-F]{3,8}\\])|((rgba?|hsla?)\\()/';
+
 export default defineConfig([
   globalIgnores([
     'dist',
@@ -35,6 +39,20 @@ export default defineConfig([
     rules: {
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+    },
+  },
+  {
+    // Design tokens only: colours live in src/styles/theme.css.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: `Literal[value=${COLOR_LITERAL}], TemplateElement[value.raw=${COLOR_LITERAL}]`,
+          message: 'Use a design token (e.g. bg-surface, text-accent) instead of a colour literal.',
+        },
+      ],
     },
   },
   {

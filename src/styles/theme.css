@@ -1,0 +1,178 @@
+/*
+ * Design tokens.
+ *
+ * Raw values live in attribute-scoped blocks so they can be swapped at runtime:
+ *   - [data-theme="…"]  colour palette
+ *   - [data-type="…"]   typography
+ * Adding a theme means adding one more block with the same variable names.
+ *
+ * `@theme inline` maps the raw values to Tailwind utilities (bg-surface, text-accent,
+ * font-display, rounded-control…). `inline` makes each utility reference the variable
+ * directly, so a nested element with another data-theme also picks up its own palette.
+ * This is the only file in src/ allowed to contain colour literals.
+ */
+
+/* ── Palettes ─────────────────────────────────────────────────────────── */
+
+[data-theme='crimson'] {
+  color-scheme: dark;
+
+  --theme-bg: #0b0909;
+  --theme-surface: #141011;
+  --theme-raise: #1c1617;
+  --theme-line: #2e2425;
+  --theme-text: #f4efef;
+  --theme-muted: #afa3a4;
+  /* Deep red: fills, highlights and glows. Never small text on dark (fails contrast). */
+  --theme-primary: #a3001c;
+  /* Neon lines and glows. */
+  --theme-neon: #ff1f3d;
+  /* Small red text: numbers, dates, labels (6.5:1 on bg). */
+  --theme-accent: #ff5a6a;
+  --theme-on-primary: #ffffff;
+  /* Only for the dim white line that runs under each red neon line. */
+  --theme-secondary: #ffffff;
+}
+
+/* Derived values, shared by every palette. */
+[data-theme] {
+  --theme-dot: color-mix(in srgb, var(--theme-text) 9%, transparent);
+  --theme-grid: color-mix(in srgb, var(--theme-neon) 38%, transparent);
+  --theme-glow: color-mix(in srgb, var(--theme-primary) 75%, transparent);
+  --theme-focus-ring: color-mix(in srgb, var(--theme-neon) 30%, transparent);
+  --theme-hud-bg: color-mix(in srgb, var(--theme-bg) 82%, transparent);
+}
+
+/* ── Typography ───────────────────────────────────────────────────────── */
+
+[data-type='archivo'] {
+  --type-display-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --type-display-weight: 800;
+  --type-display-stretch: 125%;
+  --type-display-tracking: -0.01em;
+
+  --type-heading-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --type-heading-weight: 600;
+  --type-heading-tracking: -0.015em;
+
+  --type-body-family: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --type-body-weight: 400;
+
+  --type-mono-family: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+
+:root {
+  --motion-fast: 200ms;
+  --motion-roll: 350ms;
+}
+
+/* ── Tailwind mapping ─────────────────────────────────────────────────── */
+
+@theme inline {
+  /* Only design tokens: Tailwind's default palette is removed on purpose. */
+  --color-*: initial;
+  --color-bg: var(--theme-bg);
+  --color-surface: var(--theme-surface);
+  --color-raise: var(--theme-raise);
+  --color-line: var(--theme-line);
+  --color-text: var(--theme-text);
+  --color-muted: var(--theme-muted);
+  --color-primary: var(--theme-primary);
+  --color-neon: var(--theme-neon);
+  --color-accent: var(--theme-accent);
+  --color-on-primary: var(--theme-on-primary);
+  --color-secondary: var(--theme-secondary);
+  --color-dot: var(--theme-dot);
+  --color-hud: var(--theme-hud-bg);
+
+  --font-*: initial;
+  --font-display: var(--type-display-family);
+  --font-heading: var(--type-heading-family);
+  --font-body: var(--type-body-family);
+  --font-mono: var(--type-mono-family);
+
+  --text-*: initial;
+  --text-hud: 0.6875rem;
+  --text-hud--line-height: 1.4;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.5;
+  --text-label-lg: 0.8125rem;
+  --text-label-lg--line-height: 1.5;
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-heading: clamp(1.875rem, 3.4vw, 2.875rem);
+  --text-heading--line-height: 1.12;
+  --text-display-project: clamp(2.25rem, 4.4vw, 3.875rem);
+  --text-display-project--line-height: 0.95;
+  --text-display-hero: clamp(2.75rem, 7.2vw, 6.75rem);
+  --text-display-hero--line-height: 0.95;
+  --text-display-section: clamp(3.5rem, 8.6vw, 8.25rem);
+  --text-display-section--line-height: 0.9;
+
+  --tracking-*: initial;
+  --tracking-display: var(--type-display-tracking);
+  --tracking-heading: var(--type-heading-tracking);
+  --tracking-tag: 0.06em;
+  --tracking-index: 0.08em;
+  --tracking-hud: 0.1em;
+  --tracking-divider: 0.12em;
+  --tracking-label: 0.14em;
+
+  --radius-*: initial;
+  --radius-mark: 3px;
+  --radius-frame: 4px;
+  --radius-tag: 6px;
+  --radius-chip: 8px;
+  --radius-control: 10px;
+  --radius-window: 12px;
+  --radius-card: 16px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-neon: 0 0 6px var(--theme-neon), 0 0 22px var(--theme-neon), 0 0 60px var(--theme-glow);
+  --shadow-neon-soft: 0 0 12px var(--theme-neon);
+  --shadow-neon-dot: 0 0 10px var(--theme-neon);
+  --shadow-focus: 0 0 0 4px var(--theme-focus-ring);
+
+  --ease-roll: cubic-bezier(0.6, 0, 0.2, 1);
+  --ease-slide: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --container-page: 75rem;
+}
+
+/* ── Type roles ───────────────────────────────────────────────────────── */
+
+/* Name, section and project titles. */
+@utility type-display {
+  font-family: var(--type-display-family);
+  font-weight: var(--type-display-weight);
+  font-stretch: var(--type-display-stretch);
+  letter-spacing: var(--type-display-tracking);
+  text-transform: uppercase;
+}
+
+/* Sentence-case headings. */
+@utility type-heading {
+  font-family: var(--type-heading-family);
+  font-weight: var(--type-heading-weight);
+  letter-spacing: var(--type-heading-tracking);
+}
+
+/* Technical labels and HUD text. */
+@utility type-label {
+  font-family: var(--type-mono-family);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+/* Dotted background used behind previews and the about section. */
+@utility bg-dots {
+  background-image: radial-gradient(var(--theme-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
