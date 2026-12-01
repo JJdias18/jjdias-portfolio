@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { useInView } from '@/hooks/useInView';
 import { cx } from '@/lib/cx';
 import { padIndex } from '@/lib/format';
 
@@ -17,18 +19,24 @@ interface NeonDividerProps {
 }
 
 /**
- * Decorative band between sections: a red neon line at ±6° with a dim white companion
- * line 16px away, and HUD labels in opposite corners saying where you come from and go.
+ * Decorative band between sections: a red neon line at ±6° with a light pulse running along it
+ * every 3.4s, a dim white companion line 16px away, and HUD labels in opposite corners saying
+ * where you come from and where you go. The pulse pauses off screen and is hidden with
+ * reduced motion.
  */
 export function NeonDivider({ from, to, label, hint, direction, className }: NeonDividerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
   const isDown = direction === 'down';
   const corner = 'absolute font-mono text-hud tracking-divider text-muted uppercase';
 
   return (
     <div
+      ref={ref}
       aria-hidden="true"
       data-direction={direction}
-      className={cx('relative h-50 overflow-hidden', className)}
+      data-fx-paused={!inView}
+      className={cx('fx-animated relative h-50 overflow-hidden', className)}
     >
       {/* Both lines share one rotated frame, so they stay exactly parallel. */}
       <div
@@ -38,6 +46,7 @@ export function NeonDivider({ from, to, label, hint, direction, className }: Neo
         )}
       >
         <div className="absolute inset-0 bg-neon opacity-90 shadow-neon" />
+        <span className="fx-neon-pulse" />
         <div
           className={cx(
             'absolute inset-x-0 h-px bg-secondary opacity-50 shadow-dim',
