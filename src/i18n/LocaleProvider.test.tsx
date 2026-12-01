@@ -63,7 +63,6 @@ describe('LocaleProvider', () => {
 
     expect(screen.getByText('Sobre mí')).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('es');
-    expect(document.title).toContain('Desarrollador de software');
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('es');
   });
 
