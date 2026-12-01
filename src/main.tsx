@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
+import { LocaleProvider } from './i18n/LocaleProvider';
 import { createAppRouter } from './router';
 import './styles/index.css';
 
@@ -11,6 +12,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <RouterProvider router={createAppRouter()} />
+    <LocaleProvider>
+      <RouterProvider router={createAppRouter()} />
+    </LocaleProvider>
   </StrictMode>,
 );

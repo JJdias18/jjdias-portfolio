@@ -40,3 +40,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 *.sw?
+
+# Local source media (original photos), never published
+.local-assets/

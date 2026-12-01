@@ -1,0 +1,11 @@
+{
+  // Tests run in Node (Vitest + jsdom), so they get Node types on top of the app config.
+  // Kept separate so application code cannot use Node globals by accident.
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.test.tsbuildinfo",
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src"],
+  "exclude": []
+}
