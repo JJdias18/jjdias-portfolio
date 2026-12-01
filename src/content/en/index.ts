@@ -40,6 +40,7 @@ export const en: SiteContent = {
     repository: 'Repository',
     hudHint: 'Move the cursor over the preview',
     figure: 'Fig.',
+    slideLabel: 'Show image {current} of {total}',
     diagrams: {
       purchasing: 'Purchasing',
       production: 'Production',
@@ -184,7 +185,11 @@ export const en: SiteContent = {
         'Cloudflare Workers with static assets and a D1-backed contact API.',
       ],
       caption: 'jjdias.com / portfolio',
-      alts: {},
+      alts: {
+        home: 'Home page of jjdias.com: oversized name over a neon perspective grid.',
+        work: 'Selected work section with the project index and the first project preview.',
+        about: 'About section with the portrait and a ring of technology cards around it.',
+      },
     },
   }),
 };

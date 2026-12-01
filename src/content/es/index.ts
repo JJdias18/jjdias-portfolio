@@ -40,6 +40,7 @@ export const es: SiteContent = {
     repository: 'Repositorio',
     hudHint: 'Mueve el cursor sobre la vista previa',
     figure: 'Fig.',
+    slideLabel: 'Ver imagen {current} de {total}',
     diagrams: {
       purchasing: 'Compras',
       production: 'Producción',
@@ -193,7 +194,11 @@ export const es: SiteContent = {
         'Cloudflare Workers con archivos estáticos y una API de contacto sobre D1.',
       ],
       caption: 'jjdias.com / portafolio',
-      alts: {},
+      alts: {
+        home: 'Inicio de jjdias.com: el nombre en grande sobre una cuadrícula neón en perspectiva.',
+        work: 'Sección de proyectos con el índice y la vista previa del primer proyecto.',
+        about: 'Sección sobre mí con el retrato y un anillo de tarjetas de tecnologías alrededor.',
+      },
     },
   }),
 };

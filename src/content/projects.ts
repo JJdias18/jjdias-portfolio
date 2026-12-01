@@ -57,8 +57,15 @@ export const PROJECTS: readonly ProjectData[] = [
       repo: 'https://github.com/JJdias18/jjdias-portfolio',
       live: 'https://jjdias.com',
     },
-    // Screenshots of this site are captured once the layout exists.
-    preview: { kind: 'browser', url: 'jjdias.com', screens: [] },
+    preview: {
+      kind: 'browser',
+      url: 'jjdias.com',
+      screens: [
+        screen('jjdias-com', 'home'),
+        screen('jjdias-com', 'work'),
+        screen('jjdias-com', 'about'),
+      ],
+    },
   },
 ];
 

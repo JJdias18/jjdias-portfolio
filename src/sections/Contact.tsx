@@ -1,4 +1,5 @@
 import { ContactForm } from '@/components/contact/ContactForm';
+import { DecodeText } from '@/components/effects/DecodeText';
 import { AccentTail } from '@/components/ui/AccentTail';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { profile } from '@/content';
@@ -15,7 +16,7 @@ export function Contact({ id, index }: SectionProps) {
     <section id={id} aria-labelledby="contact-title">
       <div className="mx-auto w-full max-w-page px-6 pt-6 pb-27.5">
         <SectionLabel index={index} className="mb-10">
-          {sections.contact.label}
+          <DecodeText text={sections.contact.label} />
         </SectionLabel>
         <div className="flex flex-wrap gap-12">
           <div className="flex flex-[1_1_320px] flex-col items-start gap-4.5">

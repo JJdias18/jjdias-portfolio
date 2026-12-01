@@ -54,6 +54,23 @@ async function main() {
     for (const screen of target.screens) {
       await page.goto(new URL(screen.path, baseUrl).toString(), { waitUntil: 'networkidle' });
       await screen.prepare?.(page);
+      // Lazy images only start loading once on screen: wait for every visible one.
+      await page.waitForFunction(
+        () =>
+          Array.from(document.images)
+            .filter((img) => {
+              const rect = img.getBoundingClientRect();
+              return (
+                rect.bottom > 0 &&
+                rect.top < window.innerHeight &&
+                rect.right > 0 &&
+                rect.left < window.innerWidth
+              );
+            })
+            .every((img) => img.complete && img.naturalWidth > 0),
+        undefined,
+        { timeout: 15_000 },
+      );
       if (target.hide?.length) {
         await page.addStyleTag({
           content: `${target.hide.join(', ')} { display: none !important; }`,

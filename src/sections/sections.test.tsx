@@ -60,7 +60,8 @@ describe('About', () => {
     renderWithProviders(<About id="about" index={2} />);
     expect(screen.getByText('software that can be verified').tagName).toBe('MARK');
     expect(screen.getByText('ULACIT')).toBeInTheDocument();
-    expect(screen.getByText('PostgreSQL')).toBeInTheDocument();
+    // Once as a tool chip and once as a card in the stack crown.
+    expect(screen.getAllByText('PostgreSQL')).toHaveLength(2);
     expect(screen.getByAltText(en.about.portraitAlt)).toBeInTheDocument();
   });
 

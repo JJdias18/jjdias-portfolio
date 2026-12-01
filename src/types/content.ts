@@ -126,6 +126,8 @@ export interface SiteContent {
     repository: string;
     hudHint: string;
     figure: string;
+    /** Accessible name of a slide indicator; placeholders {current} and {total}. */
+    slideLabel: string;
     diagrams: DiagramCopy;
   };
   about: {

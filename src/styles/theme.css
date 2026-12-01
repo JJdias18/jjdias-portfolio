@@ -98,6 +98,8 @@
   --font-mono: var(--type-mono-family);
 
   --text-*: initial;
+  --text-micro: 0.5rem;
+  --text-micro--line-height: 1.2;
   --text-hud: 0.6875rem;
   --text-hud--line-height: 1.4;
   --text-label: 0.75rem;
@@ -147,6 +149,7 @@
   --shadow-neon: 0 0 6px var(--theme-neon), 0 0 22px var(--theme-neon), 0 0 60px var(--theme-glow);
   --shadow-neon-soft: 0 0 12px var(--theme-neon);
   --shadow-neon-dot: 0 0 10px var(--theme-neon);
+  --shadow-card: 0 10px 24px var(--theme-window-shadow);
   --shadow-dim: 0 0 4px var(--theme-secondary), 0 0 14px var(--theme-secondary-glow);
   --shadow-window: 0 40px 80px var(--theme-window-shadow), 0 0 0 1px var(--theme-window-ring);
   --shadow-focus: 0 0 0 4px var(--theme-focus-ring);
