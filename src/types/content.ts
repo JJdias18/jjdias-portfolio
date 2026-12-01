@@ -154,6 +154,18 @@ export interface SiteContent {
       message: string;
       messagePlaceholder: string;
       submit: string;
+      sending: string;
+      /** Label of the honeypot field; only bots ever see it. */
+      honeypot: string;
+      errors: { name: string; email: string; message: string };
+      status: {
+        success: string;
+        validation: string;
+        turnstile: string;
+        rate_limited: string;
+        server: string;
+        network: string;
+      };
     };
   };
   footer: { credits: string };
