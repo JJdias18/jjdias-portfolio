@@ -4,10 +4,12 @@
 # Tested in e2e/security-headers.spec.ts (vite preview applies this file too).
 #
 # CSP: scripts, styles, fonts, images and fetches only from this origin, plus Cloudflare
-# Turnstile's script and iframe for the contact form. No inline scripts or styles exist in the
-# build (React writes styles through the CSSOM, which CSP does not restrict).
+# Turnstile's script and iframe for the contact form, and the Cloudflare Web Analytics beacon
+# that the zone injects automatically (it reports to this origin's /cdn-cgi/rum, so connect-src
+# 'self' covers it). No inline scripts or styles exist in the build (React writes styles through
+# the CSSOM, which CSP does not restrict).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

@@ -151,14 +151,14 @@ form.
 
 ## Security
 
-| Area             | Measure                                                                                                                                                                                                     |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pages and assets | [`public/_headers`](./public/_headers): strict CSP (`'self'` plus Turnstile only, no inline code), HSTS, `frame-ancestors 'none'` / `X-Frame-Options`, `nosniff`, Referrer-Policy, Permissions-Policy, COOP |
-| API responses    | Set by the Worker (static `_headers` rules do not apply to it): `default-src 'none'` CSP, HSTS, `nosniff`, `no-referrer`, `no-store`                                                                        |
-| Contact API      | Size limit, shared Zod schema, honeypot, rate limit by salted IP hash, Turnstile failing closed ([ADR 0006](./docs/decisions/0006-contact-api-protections.md))                                              |
-| Data             | Parameterised D1 queries only; IPs stored as salted SHA-256 hashes; no phone or personal email published                                                                                                    |
-| Secrets          | Worker secrets in production, git-ignored `.dev.vars` locally; only examples are committed                                                                                                                  |
-| Dependencies     | Dependabot weekly, `npm audit` clean                                                                                                                                                                        |
+| Area             | Measure                                                                                                                                                                                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pages and assets | [`public/_headers`](./public/_headers): strict CSP (`'self'` plus Turnstile and the Cloudflare Web Analytics beacon, no inline code), HSTS, `frame-ancestors 'none'` / `X-Frame-Options`, `nosniff`, Referrer-Policy, Permissions-Policy, COOP |
+| API responses    | Set by the Worker (static `_headers` rules do not apply to it): `default-src 'none'` CSP, HSTS, `nosniff`, `no-referrer`, `no-store`                                                                                                           |
+| Contact API      | Size limit, shared Zod schema, honeypot, rate limit by salted IP hash, Turnstile failing closed ([ADR 0006](./docs/decisions/0006-contact-api-protections.md))                                                                                 |
+| Data             | Parameterised D1 queries only; IPs stored as salted SHA-256 hashes; no phone or personal email published                                                                                                                                       |
+| Secrets          | Worker secrets in production, git-ignored `.dev.vars` locally; only examples are committed                                                                                                                                                     |
+| Dependencies     | Dependabot weekly, `npm audit` clean                                                                                                                                                                                                           |
 
 The E2E suite checks that the headers are served (including on SPA fallback routes) and that
 browsing the site, contact form included, triggers no CSP violation. HSTS is sent without
