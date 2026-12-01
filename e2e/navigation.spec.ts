@@ -95,6 +95,32 @@ test.describe('HUD', () => {
 });
 
 test.describe('layout @mobile', () => {
+  for (const path of ['/', '/project/brewery', '/project/joaquindias-com']) {
+    test(`never splits a word of a display title on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      const split = await page.evaluate(() => {
+        const found: string[] = [];
+        for (const title of document.querySelectorAll('.type-display')) {
+          const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const text = node.textContent ?? '';
+            for (const match of text.matchAll(/\S+/g)) {
+              const range = document.createRange();
+              range.setStart(node, match.index);
+              range.setEnd(node, match.index + match[0].length);
+              // A word whose glyphs sit on two lines has more than one client rect.
+              if (range.getClientRects().length > 1) found.push(match[0]);
+            }
+          }
+        }
+        return found;
+      });
+      expect(split).toEqual([]);
+    });
+  }
+
   for (const path of ['/', '/project/brujula-vocacional', '/resume']) {
     test(`has no horizontal overflow on ${path}`, async ({ page }) => {
       await page.goto(path);

@@ -31,7 +31,7 @@ export function ProjectBlock({ project, position, total }: ProjectBlockProps) {
       id={`project-${project.slug}`}
       aria-labelledby={titleId}
       data-side={side}
-      className="relative border-b border-line"
+      className="relative"
     >
       <span aria-hidden="true" className="absolute top-3.5 left-4.5 font-mono text-line">
         +

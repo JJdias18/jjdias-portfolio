@@ -22,7 +22,52 @@
   }
 }
 
-/* ── NeonDivider: light pulse travelling along the line ──────────────── */
+/* ── NeonDivider: tilted line that runs from edge to edge ────────────── */
+
+/*
+ * The band is 200px tall. At a fixed 6° a wide screen needs more height than that (2000px ×
+ * tan 6° ≈ 210px), so the line used to leave through the top or bottom of the band. The tilt
+ * is 6°, or shallower when needed so both ends stay 150px apart vertically; the line is exactly
+ * width / cos(tilt) long, so it enters at one side and leaves at the other. The unregistered
+ * custom property is substituted where it is used, so 100cqw resolves against the divider (or
+ * the hero grid, which shares the tilt). Browsers without CSS trigonometry keep a fixed 6°.
+ */
+:root {
+  --fx-divider-tilt: min(6deg, atan2(150px, 100cqw));
+}
+
+.fx-divider {
+  container-type: inline-size;
+}
+
+.fx-divider-line {
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  right: -10%;
+  height: 2px;
+  rotate: calc(var(--fx-divider-sign) * 6deg);
+}
+
+[data-direction='down'] > .fx-divider-line {
+  --fx-divider-sign: -1;
+}
+
+[data-direction='up'] > .fx-divider-line {
+  --fx-divider-sign: 1;
+}
+
+@supports (width: calc(1px * cos(0deg))) {
+  .fx-divider-line {
+    left: 50%;
+    right: auto;
+    width: calc(100cqw / cos(var(--fx-divider-tilt)));
+    translate: -50% 0;
+    rotate: calc(var(--fx-divider-sign) * var(--fx-divider-tilt));
+  }
+}
+
+/* Light pulse travelling along the line. */
 
 @keyframes neon-pulse {
   /* The pulse is 28% of the line: -107% starts it just off the left end (-30% of the line),
@@ -59,12 +104,14 @@
   overflow: hidden;
   pointer-events: none;
   perspective: 760px;
+  /* Query container for the floor's tilt (same width as the first divider). */
+  container-type: inline-size;
   perspective-origin: 50% 42%;
   mask-image: linear-gradient(to top, black 0%, black 22%, transparent 72%);
 }
 
 /* The floor pivots on its front edge, which sits on the first divider's neon line (100px above
-   the bottom of the shared container) and shares its -6° tilt. */
+   the bottom of the shared container) and shares its tilt (see NeonDivider above). */
 .fx-grid-floor {
   position: absolute;
   left: -35%;
@@ -75,6 +122,12 @@
   opacity: 0.55;
   transform-origin: 50% 100%;
   transform: rotate(-6deg) rotateX(70deg);
+}
+
+@supports (width: calc(1px * cos(0deg))) {
+  .fx-grid-floor {
+    transform: rotate(calc(-1 * var(--fx-divider-tilt))) rotateX(70deg);
+  }
 }
 
 @keyframes grid-drift {

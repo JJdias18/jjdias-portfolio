@@ -24,7 +24,7 @@ export function SelectedWork({ id, index }: SectionProps) {
           <p className="max-w-75 text-ui text-muted">{work.intro}</p>
         </div>
         <nav aria-labelledby="work-title" className="mt-14">
-          <ul className="flex flex-wrap justify-between gap-4 border-y border-line py-4 font-mono text-label tracking-index">
+          <ul className="flex flex-wrap justify-between gap-4 font-mono text-label tracking-index">
             {projects.map((project, i) => (
               <li key={project.slug}>
                 <Link

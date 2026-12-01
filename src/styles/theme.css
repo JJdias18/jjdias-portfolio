@@ -189,8 +189,13 @@
   font-stretch: var(--type-display-stretch);
   letter-spacing: var(--type-display-tracking);
   text-transform: uppercase;
-  /* Last resort on very narrow screens: break a word that is wider than the line. */
-  overflow-wrap: break-word;
+
+  /* Last resort on very narrow screens only: break a word that is wider than the line. On
+     wider screens a word that overflows by a few pixels into the column gap looks fine, while
+     a mid-word break ("MANAGEMEN / T") does not. */
+  @media (width < 22.5rem) {
+    overflow-wrap: break-word;
+  }
 }
 
 /* Sentence-case headings. */
