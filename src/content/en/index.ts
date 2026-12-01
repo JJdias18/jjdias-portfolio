@@ -88,7 +88,7 @@ export const en: SiteContent = {
     ],
     toolsLabel: 'Tools',
     portraitLabel: 'José Joaquín Dias / Portrait',
-    portraitAlt: 'Black and white portrait of José Joaquín Dias.',
+    portraitAlt: 'Portrait of José Joaquín Dias.',
   },
   contact: {
     heading: 'Have a role or a project in mind?',

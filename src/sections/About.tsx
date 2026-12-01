@@ -107,17 +107,19 @@ export function About({ id, index }: SectionProps) {
               </span>
               <span className="text-label text-muted">{profile.location}</span>
             </div>
-            <div className="relative h-110 overflow-hidden border border-line bg-surface bg-dots sm:h-135">
+            <div className="relative h-110 overflow-hidden border border-line bg-surface sm:h-135">
               <span aria-hidden="true" className={`${CORNER} left-0 border-l-2`} />
               <span aria-hidden="true" className={`${CORNER} right-0 border-r-2`} />
+              {/* Full photo with its studio background. Anchored to the bottom so any crop
+                  removes empty background above the head instead of the body. */}
               <ResponsiveImage
                 src={profile.portrait.src}
                 widths={profile.portrait.widths}
                 width={profile.portrait.width}
                 height={profile.portrait.height}
                 alt={about.portraitAlt}
-                sizes="(min-width: 640px) 360px, 80vw"
-                className="absolute bottom-0 left-1/2 w-[78%] -translate-x-1/2"
+                sizes="(min-width: 640px) 460px, 100vw"
+                className="absolute inset-0 size-full object-cover object-bottom"
               />
             </div>
             <div className="mt-2.5 flex justify-center">

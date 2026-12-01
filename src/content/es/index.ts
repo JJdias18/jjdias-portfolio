@@ -96,7 +96,7 @@ export const es: SiteContent = {
     ],
     toolsLabel: 'Herramientas',
     portraitLabel: 'José Joaquín Dias / Retrato',
-    portraitAlt: 'Retrato en blanco y negro de José Joaquín Dias.',
+    portraitAlt: 'Retrato de José Joaquín Dias.',
   },
   contact: {
     heading: '¿Tienes un puesto o un proyecto en mente?',

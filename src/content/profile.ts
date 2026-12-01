@@ -16,9 +16,9 @@ export const profile = {
   timeZone: 'America/Costa_Rica',
   portrait: {
     src: '/images/portrait/portrait',
-    widths: [400, 800],
-    width: 800,
-    height: 924,
+    widths: [480, 960],
+    width: 960,
+    height: 1442,
   },
   /** Tool chips in the about section. */
   tools: [
