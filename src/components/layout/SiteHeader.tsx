@@ -29,17 +29,17 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav className="flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-label-lg tracking-hud uppercase">
-          <a href="/#work" className={NAV_LINK}>
+          <Link to="/#work" className={NAV_LINK}>
             {nav.work}
-          </a>
-          <a href="/#about" className={NAV_LINK}>
+          </Link>
+          <Link to="/#about" className={NAV_LINK}>
             {nav.about}
-          </a>
+          </Link>
           <Link to="/resume" className={NAV_LINK}>
             {nav.resume} <span aria-hidden="true">↓</span>
           </Link>
           <LanguageSwitch />
-          <Button variant="accent" size="sm" href="/#contact" className="font-mono uppercase">
+          <Button variant="accent" size="sm" to="/#contact" className="font-mono uppercase">
             {nav.contact}
           </Button>
         </nav>

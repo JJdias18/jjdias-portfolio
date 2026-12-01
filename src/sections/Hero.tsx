@@ -21,7 +21,7 @@ export function Hero({ id }: SectionProps) {
         <p className="mt-7 font-mono text-lead text-accent">{hero.subtitle}</p>
         <p className="mt-6 max-w-140 text-muted">{hero.bio}</p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Button href="#work">{hero.viewProjects}</Button>
+          <Button to="#work">{hero.viewProjects}</Button>
           <Button variant="secondary" href={profile.links.github.href} external trailing="↗">
             GitHub <span className="sr-only">{nav.opensInNewTab}</span>
           </Button>

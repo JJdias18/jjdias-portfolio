@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { DecodeText } from '@/components/effects/DecodeText';
 import { AccentTail } from '@/components/ui/AccentTail';
 import { SectionLabel } from '@/components/ui/SectionLabel';
@@ -26,12 +27,12 @@ export function SelectedWork({ id, index }: SectionProps) {
           <ul className="flex flex-wrap justify-between gap-4 border-y border-line py-4 font-mono text-label tracking-index">
             {projects.map((project, i) => (
               <li key={project.slug}>
-                <a
-                  href={`#project-${project.slug}`}
+                <Link
+                  to={`#project-${project.slug}`}
                   className="text-muted uppercase hover:text-text"
                 >
                   <span className="text-accent">{padIndex(i + 1)}</span> {project.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
