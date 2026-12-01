@@ -1,3 +1,4 @@
+import { createEmailNotifier } from './lib/notify';
 import { json, methodNotAllowed, notFound } from './lib/responses';
 import { createTurnstileVerifier } from './lib/turnstile';
 import { handleContact } from './routes/contact';
@@ -7,7 +8,7 @@ import { handleContact } from './routes/contact';
  * assets and client-side routes are served by Workers Static Assets without invoking it.
  */
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
 
     if (pathname === '/api/health') {
@@ -18,6 +19,10 @@ export default {
     if (pathname === '/api/contact') {
       return handleContact(request, env, {
         verifyTurnstile: createTurnstileVerifier(env.TURNSTILE_SECRET_KEY),
+        notify: createEmailNotifier(env.EMAIL, env.CONTACT_NOTIFY_TO),
+        waitUntil: (task) => {
+          ctx.waitUntil(task);
+        },
       });
     }
 

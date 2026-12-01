@@ -8,3 +8,7 @@ TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 # Random salt for hashing sender IPs (rate limiting without storing IPs). Use a long random
 # value in production, e.g. `openssl rand -hex 32`.
 IP_HASH_SALT=change-me
+
+# Where new contact messages are emailed. It must be a verified destination address in Email
+# Routing. Locally the email is only logged, so any address works.
+CONTACT_NOTIFY_TO=you@example.com
