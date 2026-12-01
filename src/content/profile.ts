@@ -15,7 +15,7 @@ import {
  */
 export const profile = {
   name: { first: 'José Joaquín', last: 'Dias', full: 'José Joaquín Dias' },
-  email: 'contacto@joaquindias.com',
+  email: 'contact@joaquindias.com',
   links: {
     github: { href: 'https://github.com/JJdias18', label: 'github.com/JJdias18' },
     linkedin: {
