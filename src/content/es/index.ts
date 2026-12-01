@@ -281,8 +281,8 @@ export const es: SiteContent = {
         lots: 'Lista de parqueos en el panel de administración, con sus zonas y capacidad.',
       },
     },
-    'jjdias-com': {
-      title: 'jjdias.com',
+    'joaquindias-com': {
+      title: 'joaquindias.com',
       type: 'Personal · Full stack',
       period: '2026',
       summary:
@@ -293,9 +293,9 @@ export const es: SiteContent = {
         'Contenido separado de la presentación, tipado por idioma y compartido por el sitio y el currículum imprimible.',
         'Cloudflare Workers con archivos estáticos y una API de contacto sobre D1.',
       ],
-      caption: 'jjdias.com / portafolio',
+      caption: 'joaquindias.com / portafolio',
       alts: {
-        home: 'Inicio de jjdias.com: el nombre en grande sobre una cuadrícula neón en perspectiva.',
+        home: 'Inicio de joaquindias.com: el nombre en grande sobre una cuadrícula neón en perspectiva.',
         work: 'Sección de proyectos con el índice y la vista previa del primer proyecto.',
         about: 'Sección sobre mí con el retrato y un anillo de tarjetas de tecnologías alrededor.',
       },

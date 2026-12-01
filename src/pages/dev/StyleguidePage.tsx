@@ -68,7 +68,7 @@ export function StyleguidePage() {
       <header className="flex flex-col gap-4">
         <span className="type-label text-label text-accent">Visual direction · dev only</span>
         <h1 className="type-display text-display-project">
-          jjdias.com<span className="text-accent">.</span>
+          joaquindias.com<span className="text-accent">.</span>
         </h1>
         <p className="max-w-xl text-muted">
           Near-black canvas, one deep red, white kept for the dim companion lines. Every value on

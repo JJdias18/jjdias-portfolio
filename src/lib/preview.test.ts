@@ -22,7 +22,9 @@ describe('previewDims', () => {
   });
 
   it('falls back to the URL when a browser preview has no screenshots', () => {
-    expect(previewDims({ kind: 'browser', url: 'jjdias.com', screens: [] })).toBe('jjdias.com');
+    expect(previewDims({ kind: 'browser', url: 'joaquindias.com', screens: [] })).toBe(
+      'joaquindias.com',
+    );
   });
 
   it('returns an empty label for a carousel without screens', () => {

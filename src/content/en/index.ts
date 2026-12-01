@@ -265,8 +265,8 @@ export const en: SiteContent = {
         lots: 'Admin list of parking lots with their zones and capacity.',
       },
     },
-    'jjdias-com': {
-      title: 'jjdias.com',
+    'joaquindias-com': {
+      title: 'joaquindias.com',
       type: 'Personal · Full stack',
       period: '2026',
       summary:
@@ -277,9 +277,9 @@ export const en: SiteContent = {
         'Content separated from presentation, typed per locale, shared by the site and the printable resume.',
         'Cloudflare Workers with static assets and a D1-backed contact API.',
       ],
-      caption: 'jjdias.com / portfolio',
+      caption: 'joaquindias.com / portfolio',
       alts: {
-        home: 'Home page of jjdias.com: oversized name over a neon perspective grid.',
+        home: 'Home page of joaquindias.com: oversized name over a neon perspective grid.',
         work: 'Selected work section with the project index and the first project preview.',
         about: 'About section with the portrait and a ring of technology cards around it.',
       },

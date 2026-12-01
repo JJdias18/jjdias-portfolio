@@ -35,9 +35,9 @@ describe('SiteHeader', () => {
 describe('SiteFooter', () => {
   it('renders the contact command with a mailto link', () => {
     renderWithProviders(<SiteFooter />);
-    expect(screen.getByRole('link', { name: 'contacto@jjdias.com' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'contacto@joaquindias.com' })).toHaveAttribute(
       'href',
-      'mailto:contacto@jjdias.com',
+      'mailto:contacto@joaquindias.com',
     );
   });
 });

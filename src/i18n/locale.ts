@@ -2,7 +2,7 @@ import { createContext } from 'react';
 import { LOCALES, type Locale, type SiteContent } from '@/types/content';
 
 export const DEFAULT_LOCALE: Locale = 'en';
-export const LOCALE_STORAGE_KEY = 'jjdias.locale';
+export const LOCALE_STORAGE_KEY = 'joaquindias.locale';
 
 export interface LocaleContextValue {
   locale: Locale;

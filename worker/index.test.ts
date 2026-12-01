@@ -13,7 +13,7 @@ const valid: ContactRequest = {
 };
 
 function contactRequest(body: unknown, ip = '203.0.113.7') {
-  return new Request('https://jjdias.com/api/contact', {
+  return new Request('https://joaquindias.com/api/contact', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
     body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -34,20 +34,20 @@ beforeEach(async () => {
 
 describe('routing', () => {
   it('reports health', async () => {
-    const response = await exports.default.fetch('https://jjdias.com/api/health');
+    const response = await exports.default.fetch('https://joaquindias.com/api/health');
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ status: 'ok' });
     expect(response.headers.get('Cache-Control')).toBe('no-store');
   });
 
   it('returns JSON 404 for unknown API routes', async () => {
-    const response = await exports.default.fetch('https://jjdias.com/api/nope');
+    const response = await exports.default.fetch('https://joaquindias.com/api/nope');
     expect(response.status).toBe(404);
     expect(await response.json()).toMatchObject({ ok: false, error: 'not_found' });
   });
 
   it('rejects unsupported methods', async () => {
-    const response = await exports.default.fetch('https://jjdias.com/api/contact');
+    const response = await exports.default.fetch('https://joaquindias.com/api/contact');
     expect(response.status).toBe(405);
     expect(response.headers.get('Allow')).toBe('POST');
   });
