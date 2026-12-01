@@ -1,3 +1,14 @@
+import {
+  siDocker,
+  siGit,
+  siJavascript,
+  siJest,
+  siNodedotjs,
+  siPostgresql,
+  siReact,
+  siTypescript,
+} from 'simple-icons';
+
 /**
  * Locale-independent personal data. Only public contact channels live here: the phone
  * number and personal email from the CV are intentionally not published.
@@ -16,6 +27,8 @@ export const profile = {
   timeZone: 'America/Costa_Rica',
   portrait: {
     src: '/images/portrait/portrait',
+    /** Same canvas without the background: the person, used as the crown's occluder. */
+    cutoutSrc: '/images/portrait/portrait-cutout',
     widths: [480, 960],
     width: 960,
     height: 1442,
@@ -33,15 +46,15 @@ export const profile = {
     'Docker',
     'Git',
   ],
-  /** Cards orbiting the portrait. `icon` is the Simple Icons slug. */
+  /** Cards orbiting the portrait, with official Simple Icons logos (imported one by one). */
   crown: [
-    { icon: 'react', label: 'React' },
-    { icon: 'typescript', label: 'TypeScript' },
-    { icon: 'javascript', label: 'JavaScript' },
-    { icon: 'nodedotjs', label: 'Node.js' },
-    { icon: 'postgresql', label: 'PostgreSQL' },
-    { icon: 'jest', label: 'Jest' },
-    { icon: 'docker', label: 'Docker' },
-    { icon: 'git', label: 'Git' },
+    { icon: siReact, label: 'React' },
+    { icon: siTypescript, label: 'TypeScript' },
+    { icon: siJavascript, label: 'JavaScript' },
+    { icon: siNodedotjs, label: 'Node.js' },
+    { icon: siPostgresql, label: 'PostgreSQL' },
+    { icon: siJest, label: 'Jest' },
+    { icon: siDocker, label: 'Docker' },
+    { icon: siGit, label: 'Git' },
   ],
 } as const;

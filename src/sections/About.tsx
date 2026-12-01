@@ -1,36 +1,67 @@
+import { useRef } from 'react';
+import { DecodeText } from '@/components/effects/DecodeText';
+import { StackCrown } from '@/components/effects/StackCrown';
+import { WordSlider } from '@/components/effects/WordSlider';
 import { Chip } from '@/components/ui/Chip';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
 import { RichTextView } from '@/components/ui/RichTextView';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { profile } from '@/content';
+import { useInView } from '@/hooks/useInView';
+import { useIsTouch } from '@/hooks/useReducedMotion';
 import { useLocale } from '@/i18n/useLocale';
-import { cx } from '@/lib/cx';
 import type { SectionProps } from '@/config/sections';
 
 const SUBHEADING = 'font-mono text-label-lg tracking-divider text-muted uppercase';
 const CORNER = 'pointer-events-none absolute top-0 z-10 size-3.5 border-t-2 border-accent';
+const PORTRAIT_SIZES = '(min-width: 640px) 460px, 100vw';
+const PORTRAIT_FIT = 'absolute inset-0 size-full object-cover object-bottom';
 
 /**
- * Static "I build" window: three lines with the first word highlighted in the middle.
- * The vertical slider replaces it in the effects phase. Screen readers get the full list.
+ * Portrait with the stack crown, in layers:
+ *   1. the full photo with its studio background (flat, at the back);
+ *   2. a preserve-3d context holding the cutout of the person (same canvas, so it overlays the
+ *      photo exactly) and the ring of cards.
+ * Inside the 3D context the browser depth-sorts the cards against the cutout: cards in front of
+ * the person cover it, cards behind are hidden by the person but still show against the wall.
+ * Both images are bottom-anchored, so a crop removes background above the head, not the body.
  */
-function BuildWords({ label, words }: { label: string; words: readonly string[] }) {
-  const visible = [words.at(-1), words[0], words[1]];
+function PortraitStage() {
+  const { content } = useLocale();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  const isTouch = useIsTouch();
+  const { portrait } = profile;
+
   return (
-    <div className="mt-11 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4.5">
-      <span className={SUBHEADING}>{label}</span>
-      <p className="sr-only">{words.join(', ')}</p>
-      <div
-        aria-hidden="true"
-        className="relative -ml-3 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_36%,black_64%,transparent)] px-3 type-display text-build"
-      >
-        {visible.map((word, i) => (
-          <div key={i} className={cx('whitespace-nowrap', i === 1 ? 'text-accent' : 'text-text')}>
-            {word}
-          </div>
-        ))}
-        <span className="absolute top-[1.2em] left-0 size-2.5 border-t-2 border-l-2 border-accent" />
-        <span className="absolute top-[2.4em] right-0 -mt-2.5 size-2.5 border-r-2 border-b-2 border-accent" />
+    <div
+      ref={ref}
+      data-fx-paused={!inView}
+      data-touch={isTouch}
+      className="fx-stage fx-animated relative h-110 overflow-hidden border border-line bg-surface sm:h-135"
+    >
+      <span aria-hidden="true" className={`${CORNER} left-0 border-l-2`} />
+      <span aria-hidden="true" className={`${CORNER} right-0 border-r-2`} />
+      <ResponsiveImage
+        src={portrait.src}
+        widths={portrait.widths}
+        width={portrait.width}
+        height={portrait.height}
+        alt={content.about.portraitAlt}
+        sizes={PORTRAIT_SIZES}
+        className={PORTRAIT_FIT}
+      />
+      <div className="fx-stage-3d">
+        <ResponsiveImage
+          src={portrait.cutoutSrc}
+          widths={portrait.widths}
+          width={portrait.width}
+          height={portrait.height}
+          alt=""
+          sizes={PORTRAIT_SIZES}
+          className={PORTRAIT_FIT}
+        />
+        <StackCrown items={profile.crown} label={content.about.toolsLabel} />
       </div>
     </div>
   );
@@ -44,7 +75,7 @@ export function About({ id, index }: SectionProps) {
     <section id={id} aria-labelledby="about-title" className="relative bg-dots">
       <div className="mx-auto w-full max-w-page px-6 pt-6 pb-10">
         <SectionLabel index={index} className="mb-10">
-          {sections.about.label}
+          <DecodeText text={sections.about.label} />
         </SectionLabel>
 
         <div className="flex flex-wrap items-start gap-14">
@@ -53,7 +84,10 @@ export function About({ id, index }: SectionProps) {
               {about.heading}
             </h2>
 
-            <BuildWords label={about.buildLabel} words={about.buildWords} />
+            <div className="mt-11 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4.5">
+              <span className={SUBHEADING}>{about.buildLabel}</span>
+              <WordSlider words={about.buildWords} />
+            </div>
 
             <p className="mt-10 max-w-155 leading-[1.8] text-text">
               <RichTextView value={about.bio} />
@@ -107,21 +141,7 @@ export function About({ id, index }: SectionProps) {
               </span>
               <span className="text-label text-muted">{profile.location}</span>
             </div>
-            <div className="relative h-110 overflow-hidden border border-line bg-surface sm:h-135">
-              <span aria-hidden="true" className={`${CORNER} left-0 border-l-2`} />
-              <span aria-hidden="true" className={`${CORNER} right-0 border-r-2`} />
-              {/* Full photo with its studio background. Anchored to the bottom so any crop
-                  removes empty background above the head instead of the body. */}
-              <ResponsiveImage
-                src={profile.portrait.src}
-                widths={profile.portrait.widths}
-                width={profile.portrait.width}
-                height={profile.portrait.height}
-                alt={about.portraitAlt}
-                sizes="(min-width: 640px) 460px, 100vw"
-                className="absolute inset-0 size-full object-cover object-bottom"
-              />
-            </div>
+            <PortraitStage />
             <div className="mt-2.5 flex justify-center">
               <span
                 aria-hidden="true"
