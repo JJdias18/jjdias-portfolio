@@ -41,6 +41,9 @@
   --theme-glow: color-mix(in srgb, var(--theme-primary) 75%, transparent);
   --theme-focus-ring: color-mix(in srgb, var(--theme-neon) 30%, transparent);
   --theme-hud-bg: color-mix(in srgb, var(--theme-bg) 82%, transparent);
+  --theme-secondary-glow: color-mix(in srgb, var(--theme-secondary) 40%, transparent);
+  --theme-window-shadow: color-mix(in srgb, var(--theme-bg) 70%, transparent);
+  --theme-window-ring: color-mix(in srgb, var(--theme-primary) 12%, transparent);
 }
 
 /* ── Typography ───────────────────────────────────────────────────────── */
@@ -85,7 +88,8 @@
   --color-on-primary: var(--theme-on-primary);
   --color-secondary: var(--theme-secondary);
   --color-dot: var(--theme-dot);
-  --color-hud: var(--theme-hud-bg);
+  /* Named hud-bg, not hud: `text-hud` must resolve to the font size, not a colour. */
+  --color-hud-bg: var(--theme-hud-bg);
 
   --font-*: initial;
   --font-display: var(--type-display-family);
@@ -106,13 +110,18 @@
   --text-body--line-height: 1.7;
   --text-lead: 1.25rem;
   --text-lead--line-height: 1.5;
+  /* Minimum fits "FULL-STACK WEB APPS" on one line at 390px. */
+  --text-build: clamp(1rem, 2.3vw, 2rem);
+  --text-build--line-height: 1.2;
   --text-heading: clamp(1.875rem, 3.4vw, 2.875rem);
   --text-heading--line-height: 1.12;
-  --text-display-project: clamp(2.25rem, 4.4vw, 3.875rem);
+  /* Sized so a 10-letter word ("VOCACIONAL", "MANAGEMENT") fits the info column. */
+  --text-display-project: clamp(2rem, 3.2vw, 2.875rem);
   --text-display-project--line-height: 0.95;
   --text-display-hero: clamp(2.75rem, 7.2vw, 6.75rem);
   --text-display-hero--line-height: 0.95;
-  --text-display-section: clamp(3.5rem, 8.6vw, 8.25rem);
+  /* Minimum keeps "PROYECTOS." on one line at 390px. */
+  --text-display-section: clamp(2.25rem, 8.6vw, 8.25rem);
   --text-display-section--line-height: 0.9;
 
   --tracking-*: initial;
@@ -138,6 +147,8 @@
   --shadow-neon: 0 0 6px var(--theme-neon), 0 0 22px var(--theme-neon), 0 0 60px var(--theme-glow);
   --shadow-neon-soft: 0 0 12px var(--theme-neon);
   --shadow-neon-dot: 0 0 10px var(--theme-neon);
+  --shadow-dim: 0 0 4px var(--theme-secondary), 0 0 14px var(--theme-secondary-glow);
+  --shadow-window: 0 40px 80px var(--theme-window-shadow), 0 0 0 1px var(--theme-window-ring);
   --shadow-focus: 0 0 0 4px var(--theme-focus-ring);
 
   --ease-roll: cubic-bezier(0.6, 0, 0.2, 1);
