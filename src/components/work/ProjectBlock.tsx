@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { useLocale } from '@/i18n/useLocale';
 import { cx } from '@/lib/cx';
 import { padIndex } from '@/lib/format';
+import { previewDims } from '@/lib/preview';
 import type { Project } from '@/types/content';
 
 interface ProjectBlockProps {
@@ -13,14 +14,6 @@ interface ProjectBlockProps {
   /** 1-based position and total, shown as "01 / 04". */
   position: number;
   total: number;
-}
-
-function previewDims(project: Project): string {
-  const { preview } = project;
-  if (preview.kind === 'diagram') return 'SVG';
-  const first = preview.screens[0];
-  if (first) return `${first.width} × ${first.height}`;
-  return preview.kind === 'browser' ? preview.url : '';
 }
 
 /** One project: info on one side, framed preview on the other. Sides alternate. */
@@ -89,7 +82,7 @@ export function ProjectBlock({ project, position, total }: ProjectBlockProps) {
             <PreviewFrame
               figure={`${work.figure} ${number} · ${project.title}`}
               caption={project.caption}
-              dims={previewDims(project)}
+              dims={previewDims(project.preview)}
             >
               {project.preview.kind === 'diagram' ? (
                 <DiagramPreview
