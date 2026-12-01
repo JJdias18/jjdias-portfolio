@@ -35,7 +35,11 @@ function ProjectCase({ project, index }: { project: Project; index: number }) {
   const number = padIndex(index + 1);
   const previous = content.projects[(index - 1 + total) % total];
   const next = content.projects[(index + 1) % total];
-  useDocumentMeta(`${project.title} · ${profile.name.full}`, project.summary);
+  useDocumentMeta({
+    title: `${project.title} · ${profile.name.full}`,
+    description: project.summary,
+    path: `/project/${project.slug}`,
+  });
 
   return (
     <main id="main" tabIndex={-1} className="outline-none">

@@ -11,7 +11,7 @@ import { useLocale } from '@/i18n/useLocale';
  */
 export function HomePage() {
   const { content } = useLocale();
-  useDocumentMeta(content.meta.title, content.meta.description);
+  useDocumentMeta({ title: content.meta.title, description: content.meta.description, path: '/' });
 
   const dividerBefore = (index: number) => {
     const section = SECTIONS[index];

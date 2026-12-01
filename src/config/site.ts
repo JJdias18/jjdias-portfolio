@@ -6,6 +6,8 @@ const TURNSTILE_TEST_SITE_KEY = '1x00000000000000000000AA';
  * them from the Workers Builds environment (see README).
  */
 export const siteConfig = {
+  /** Production origin, used for canonical URLs. */
+  siteUrl: 'https://joaquindias.com',
   turnstileSiteKey:
     import.meta.env.VITE_TURNSTILE_SITE_KEY ?? (import.meta.env.DEV ? TURNSTILE_TEST_SITE_KEY : ''),
   contactEndpoint: '/api/contact',

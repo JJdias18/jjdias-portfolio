@@ -15,7 +15,11 @@ import type { ResumeEntry } from '@/types/content';
 export function ResumePage() {
   const { content } = useLocale();
   const { resume } = content;
-  useDocumentMeta(`${resume.title} · ${profile.name.full}`, resume.description);
+  useDocumentMeta({
+    title: `${resume.title} · ${profile.name.full}`,
+    description: resume.description,
+    path: '/resume',
+  });
 
   // Layout effect: switched and restored synchronously, before paint, so neither page flashes
   // in the other's theme.
