@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { NeonDivider } from '@/components/effects/NeonDivider';
+import { PerspectiveGrid } from '@/components/effects/PerspectiveGrid';
 import { SECTIONS } from '@/config/sections';
 import { useLocale } from '@/i18n/useLocale';
 
@@ -31,6 +32,7 @@ export function HomePage() {
         if (index === 0) {
           return (
             <div key={id} className="relative">
+              <PerspectiveGrid />
               <Component id={id} index={index} />
               {dividerBefore(1)}
             </div>
