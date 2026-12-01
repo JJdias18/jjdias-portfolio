@@ -114,6 +114,92 @@ export const es: SiteContent = {
   },
   footer: { credits: 'Hecho con React, alojado en Cloudflare' },
   hud: { location: 'Costa Rica · UTC−6' },
+  projectPage: {
+    back: 'Todos los proyectos',
+    period: 'Periodo',
+    role: 'Mi rol',
+    highlights: 'Lo más importante',
+    gallery: 'Pantallas',
+    previous: 'Proyecto anterior',
+    next: 'Proyecto siguiente',
+  },
+  notFound: {
+    title: 'Página no encontrada',
+    heading: 'Aquí no hay nada.',
+    text: 'La página que buscas no existe o cambió de dirección.',
+    home: 'Volver al inicio',
+  },
+  resume: {
+    title: 'Currículum',
+    description: 'Currículum de José Joaquín Dias, desarrollador de software de Costa Rica.',
+    back: 'Volver al sitio',
+    print: 'Imprimir o guardar como PDF',
+    headline: 'Desarrollador de software · Estudiante de Ingeniería Informática',
+    summary:
+      'Estudiante bilingüe de Ingeniería Informática en ULACIT (inglés C1; promedio 95/100), disponible para una práctica a partir de enero de 2027. Construye aplicaciones web full-stack con React, Node.js y PostgreSQL, respaldadas por pruebas automatizadas.',
+    labels: {
+      profile: 'Perfil',
+      education: 'Educación',
+      projects: 'Proyectos',
+      skills: 'Habilidades técnicas',
+      community: 'Trabajo comunal',
+      certifications: 'Certificaciones',
+    },
+    education: [
+      {
+        title: 'Bachillerato en Ingeniería Informática',
+        org: 'ULACIT',
+        place: 'San José, Costa Rica',
+        period: 'may 2024 – 2027 (previsto)',
+        details: [
+          'Promedio: 95/100.',
+          // Course names as listed in the CV; official Spanish names still to be confirmed.
+          'Cursos relevantes: Software Quality Assurance Testing, Database Tuning, Software Design and Architecture, Web Application and Services Development, Data Structures and Algorithms, Software Requirements Engineering, Cloud Computing Architecture, Information Security and Data Protection.',
+        ],
+      },
+    ],
+    skills: [
+      {
+        label: 'Programación',
+        items: 'JavaScript (ES6+), TypeScript, SQL, Python (básico), Java (básico)',
+      },
+      { label: 'Front end', items: 'React, Vite, React Router, Tailwind CSS, HTML5, CSS3' },
+      { label: 'Back end', items: 'Node.js, Express, APIs REST, autenticación con JWT' },
+      {
+        label: 'Bases de datos',
+        items:
+          'PostgreSQL, PL/pgSQL, SQL Server (T-SQL), Supabase; diseño de esquemas, particionamiento, triggers, procedimientos almacenados, vistas materializadas',
+      },
+      {
+        label: 'Pruebas y QA',
+        items:
+          'Jest, Vitest, Supertest, React Testing Library, Playwright, Postman, diseño y trazabilidad de casos de prueba, ISO/IEC 25010',
+      },
+      {
+        label: 'Herramientas',
+        items: 'Git, GitHub, GitHub Actions, Docker Compose, ESLint, Prettier',
+      },
+      {
+        label: 'Metodologías',
+        items: 'Scrum, Kanban, historias de usuario, Definición de Terminado',
+      },
+    ],
+    community: [
+      {
+        title: 'Instructor de ciberseguridad',
+        org: 'Trabajo Comunal Universitario (TCU), ULACIT',
+        place: 'Remoto',
+        period: 'oct – nov 2026',
+        details: [
+          'Impartí cursos de ciberseguridad durante 7 semanas (152 horas) a participantes de 12 a 35 años, junto con otro estudiante.',
+          'Creamos exámenes, laboratorios y presentaciones sobre tipos de ataques, activos, riesgo (probabilidad e impacto), enlaces de phishing, malware y ataques man-in-the-middle.',
+        ],
+      },
+    ],
+    certifications: [
+      { name: 'Networking Basics', org: 'Cisco Networking Academy', date: 'ago 2025' },
+    ],
+  },
   projects: buildProjects({
     'brujula-vocacional': {
       title: 'Brújula Vocacional',
@@ -168,9 +254,8 @@ export const es: SiteContent = {
         'Gestión de parqueos para ULACIT: reemplaza la bitácora en papel de los guardas con disponibilidad en vivo por parqueo y zona, una tarjeta virtual con QR para estudiantes y personal, y enlaces de invitación para que las visitas reserven espacio. Lo construyó un equipo de cuatro personas en el curso de metodologías ágiles; mi parte fue el envío de correos con Resend, incluido un botón para reenviar el acceso, y las pruebas de ese flujo.',
       role: 'Implementé el envío de correos con Resend (caso de uso CU-38), agregué un botón para reenviar el acceso cuando el envío falla y probé ese flujo de punta a punta.',
       highlights: [
-        'Página pública de disponibilidad con un mapa del campus que se actualiza sola.',
-        'Áreas por rol para miembros, guardas y administración, con tarjeta virtual QR e invitaciones para visitas.',
-        'Envío de correos con Resend y la opción de reenviar el enlace de acceso desde el panel de administración.',
+        'El equipo entregó los 26 casos de uso "Must": disponibilidad pública con mapa del campus, áreas por rol para miembros, guardas y administración, tarjeta virtual QR e invitaciones para visitas.',
+        'Mi parte: envío de correos con Resend (CU-38) y un botón para reenviar el enlace de acceso desde el panel de administración cuando el envío falla, probado de punta a punta.',
       ],
       caption: 'UPark / aplicación web',
       alts: {
