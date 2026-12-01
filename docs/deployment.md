@@ -33,7 +33,10 @@ npx wrangler login
 npx wrangler d1 create joaquindias-contact
 ```
 
-Copy the `database_id` it prints into `wrangler.jsonc`, replacing the placeholder
+Answer **No** when Wrangler offers to add the database to the configuration (it would add a
+second binding instead of updating `DB`) and **No** to connecting local development to the remote
+database (local dev and tests must not write to production). Copy the `database_id` it prints into
+`wrangler.jsonc`, replacing the placeholder
 `00000000-0000-0000-0000-000000000000`, and merge that change through a pull request (the id is not
 a secret). Then create the tables in the remote database:
 
