@@ -66,9 +66,14 @@ export function ProjectBlock({ project, position, total }: ProjectBlockProps) {
             </dl>
             <p className="mt-5.5 max-w-105 text-ui leading-[1.7] text-muted">{project.summary}</p>
             <div className="mt-7 flex flex-wrap gap-2.5">
-              <Button variant="secondary" to={`/project/${project.slug}`} trailing="→">
+              {/* The name starts with the visible label (WCAG 2.5.3) and says which case. */}
+              <Button
+                variant="secondary"
+                to={`/project/${project.slug}`}
+                trailing="→"
+                aria-label={`${work.viewCase}: ${project.title}`}
+              >
                 {work.viewCase}
-                <span className="sr-only">: {project.title}</span>
               </Button>
               {external && (
                 <Button variant="ghost" href={external} external trailing="↗">
