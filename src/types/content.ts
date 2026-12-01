@@ -1,0 +1,138 @@
+/**
+ * Content model. Everything the site and the /resume page render comes from objects of
+ * these types, defined once per locale in src/content/. A locale that misses a field is a
+ * compile error, so translations cannot silently drift apart.
+ */
+
+export const LOCALES = ['en', 'es'] as const;
+export type Locale = (typeof LOCALES)[number];
+
+/** Plain text with highlighted fragments, e.g. ['I care about ', { mark: 'quality' }, '.']. */
+export type RichText = readonly (string | { readonly mark: string })[];
+
+// ── Projects ──────────────────────────────────────────────────────────────
+
+export type ProjectSlug = 'brujula-vocacional' | 'brewery' | 'upark' | 'jjdias-com';
+
+/** A screenshot exported at several widths: `${src}-${width}.webp`. */
+export interface ScreenAsset {
+  id: string;
+  /** Path without width or extension, e.g. /images/projects/upark/home */
+  src: string;
+  widths: readonly number[];
+  /** Intrinsic size of the largest export, used for aspect ratio and layout stability. */
+  width: number;
+  height: number;
+}
+
+export type DiagramId = 'brewery-schema' | 'brewery-partitions' | 'brewery-inventory-trigger';
+
+export type ProjectPreview =
+  | { kind: 'browser'; url: string; screens: readonly ScreenAsset[] }
+  | { kind: 'carousel'; screens: readonly ScreenAsset[] }
+  | { kind: 'diagram'; diagrams: readonly DiagramId[] };
+
+/** Locale-independent project data. */
+export interface ProjectData {
+  slug: ProjectSlug;
+  stack: readonly string[];
+  links: { repo?: string; live?: string };
+  preview: ProjectPreview;
+}
+
+/** Translatable project copy. */
+export interface ProjectCopy {
+  title: string;
+  /** Short mono tag shown next to TYPE, e.g. "TEAM · ACADEMIC · QA CASE". */
+  type: string;
+  period: string;
+  summary: string;
+  /** What the owner did, stated plainly. */
+  role: string;
+  highlights: readonly string[];
+  caption: string;
+  /** Alt text for each screen or diagram, keyed by its id. */
+  alts: Readonly<Record<string, string>>;
+}
+
+export type Project = ProjectData & ProjectCopy;
+
+// ── Page copy ─────────────────────────────────────────────────────────────
+
+export type SectionId = 'intro' | 'work' | 'about' | 'contact';
+
+export interface SectionCopy {
+  /** Small decoding label, e.g. "SELECTED WORK". */
+  label: string;
+  /** Short name used by the HUD, e.g. "WORK". */
+  hud: string;
+  /** Corner hint of the divider that leads into the section, e.g. "SCROLL ↘". */
+  dividerHint: string;
+}
+
+export interface TimelineItem {
+  period: string;
+  org: string;
+  role: string;
+}
+
+export interface SiteContent {
+  locale: Locale;
+  meta: { title: string; description: string };
+  nav: {
+    work: string;
+    about: string;
+    resume: string;
+    contact: string;
+    language: string;
+    skipToContent: string;
+    opensInNewTab: string;
+  };
+  sections: Record<SectionId, SectionCopy>;
+  hero: {
+    status: string;
+    subtitle: string;
+    bio: string;
+    viewProjects: string;
+  };
+  work: {
+    title: string;
+    intro: string;
+    typeLabel: string;
+    stackLabel: string;
+    viewCase: string;
+    liveSite: string;
+    repository: string;
+    hudHint: string;
+    figure: string;
+  };
+  about: {
+    heading: string;
+    buildLabel: string;
+    buildWords: readonly string[];
+    bio: RichText;
+    timelineLabel: string;
+    timeline: readonly TimelineItem[];
+    disciplinesLabel: string;
+    disciplines: readonly string[];
+    toolsLabel: string;
+    portraitLabel: string;
+    portraitAlt: string;
+  };
+  contact: {
+    heading: string;
+    text: string;
+    form: {
+      name: string;
+      namePlaceholder: string;
+      email: string;
+      emailPlaceholder: string;
+      message: string;
+      messagePlaceholder: string;
+      submit: string;
+    };
+  };
+  footer: { credits: string };
+  hud: { location: string };
+  projects: readonly Project[];
+}
