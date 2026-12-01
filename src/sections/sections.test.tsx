@@ -82,9 +82,9 @@ describe('Contact', () => {
 
   it('shows the public contact email', () => {
     renderWithProviders(<Contact id="contact" index={3} />);
-    expect(screen.getByRole('link', { name: 'contacto@joaquindias.com' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'contact@joaquindias.com' })).toHaveAttribute(
       'href',
-      'mailto:contacto@joaquindias.com',
+      'mailto:contact@joaquindias.com',
     );
   });
 

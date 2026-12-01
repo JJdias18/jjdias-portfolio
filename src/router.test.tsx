@@ -90,7 +90,7 @@ describe('resume page', () => {
   it('publishes only public contact details', async () => {
     renderAt('/resume');
     await screen.findByRole('heading', { level: 1 });
-    expect(document.body).toHaveTextContent('contacto@joaquindias.com');
+    expect(document.body).toHaveTextContent('contact@joaquindias.com');
     expect(document.body).not.toHaveTextContent(/\+506|7108|outlook/i);
   });
 
