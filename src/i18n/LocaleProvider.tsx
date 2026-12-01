@@ -26,15 +26,11 @@ export function LocaleProvider({ children, initialLocale }: LocaleProviderProps)
     storeLocale(next);
   }, []);
 
-  // Keep the document in sync so screen readers, search engines and the tab title follow
-  // the active language.
+  // Screen readers and search engines read the page language from <html lang>. Each page sets
+  // its own title and description (useDocumentMeta), so they follow the locale too.
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = content.meta.title;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', content.meta.description);
-  }, [locale, content]);
+  }, [locale]);
 
   const value = useMemo<LocaleContextValue>(
     () => ({ locale, content, setLocale }),

@@ -34,6 +34,24 @@
   --theme-secondary: #ffffff;
 }
 
+/* Light palette for printable documents (the resume). All text pairs pass WCAG AA on white:
+   text 17:1, muted 7.6:1, accent 8.4:1. */
+[data-theme='paper'] {
+  color-scheme: light;
+
+  --theme-bg: #ffffff;
+  --theme-surface: #f7f5f5;
+  --theme-raise: #efeaea;
+  --theme-line: #dcd3d4;
+  --theme-text: #161112;
+  --theme-muted: #574e50;
+  --theme-primary: #a3001c;
+  --theme-neon: #a3001c;
+  --theme-accent: #a3001c;
+  --theme-on-primary: #ffffff;
+  --theme-secondary: #161112;
+}
+
 /* Derived values, shared by every palette. */
 [data-theme] {
   --theme-dot: color-mix(in srgb, var(--theme-text) 9%, transparent);
@@ -98,6 +116,8 @@
   --font-mono: var(--type-mono-family);
 
   --text-*: initial;
+  --text-doc-title: 1.75rem;
+  --text-doc-title--line-height: 1;
   --text-micro: 0.5rem;
   --text-micro--line-height: 1.2;
   --text-hud: 0.6875rem;

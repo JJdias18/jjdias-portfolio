@@ -158,5 +158,54 @@ export interface SiteContent {
   };
   footer: { credits: string };
   hud: { location: string };
+  projectPage: ProjectPageCopy;
+  notFound: NotFoundCopy;
+  resume: ResumeCopy;
   projects: readonly Project[];
+}
+
+export interface ProjectPageCopy {
+  back: string;
+  period: string;
+  role: string;
+  highlights: string;
+  gallery: string;
+  previous: string;
+  next: string;
+}
+
+export interface NotFoundCopy {
+  title: string;
+  heading: string;
+  text: string;
+  home: string;
+}
+
+export interface ResumeEntry {
+  title: string;
+  org: string;
+  place: string;
+  period: string;
+  details: readonly string[];
+}
+
+export interface ResumeCopy {
+  title: string;
+  description: string;
+  back: string;
+  print: string;
+  headline: string;
+  summary: string;
+  labels: {
+    profile: string;
+    education: string;
+    projects: string;
+    skills: string;
+    community: string;
+    certifications: string;
+  };
+  education: readonly ResumeEntry[];
+  skills: readonly { label: string; items: string }[];
+  community: readonly ResumeEntry[];
+  certifications: readonly { name: string; org: string; date: string }[];
 }

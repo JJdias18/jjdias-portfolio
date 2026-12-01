@@ -106,6 +106,85 @@ export const en: SiteContent = {
   },
   footer: { credits: 'Built with React, hosted on Cloudflare' },
   hud: { location: 'Costa Rica · UTC−6' },
+  projectPage: {
+    back: 'All projects',
+    period: 'Period',
+    role: 'My role',
+    highlights: 'Highlights',
+    gallery: 'Screens',
+    previous: 'Previous project',
+    next: 'Next project',
+  },
+  notFound: {
+    title: 'Page not found',
+    heading: 'Nothing here.',
+    text: 'The page you are looking for does not exist or has moved.',
+    home: 'Back to the home page',
+  },
+  resume: {
+    title: 'Resume',
+    description: 'Resume of José Joaquín Dias, software developer from Costa Rica.',
+    back: 'Back to the site',
+    print: 'Print or save as PDF',
+    headline: 'Software developer · Informatics Engineering student',
+    summary:
+      'Bilingual Informatics Engineering student at ULACIT (English C1; GPA 95/100), available for an internship from January 2027. Builds full-stack web applications with React, Node.js and PostgreSQL, backed by automated testing.',
+    labels: {
+      profile: 'Profile',
+      education: 'Education',
+      projects: 'Projects',
+      skills: 'Technical skills',
+      community: 'Community service',
+      certifications: 'Certifications',
+    },
+    education: [
+      {
+        title: "Bachelor's Degree in Informatics Engineering",
+        org: 'ULACIT',
+        place: 'San José, Costa Rica',
+        period: 'May 2024 – 2027 (expected)',
+        details: [
+          'GPA: 95/100.',
+          'Relevant coursework: Software Quality Assurance Testing, Database Tuning, Software Design and Architecture, Web Application and Services Development, Data Structures and Algorithms, Software Requirements Engineering, Cloud Computing Architecture, Information Security and Data Protection.',
+        ],
+      },
+    ],
+    skills: [
+      {
+        label: 'Programming',
+        items: 'JavaScript (ES6+), TypeScript, SQL, Python (basic), Java (basic)',
+      },
+      { label: 'Front end', items: 'React, Vite, React Router, Tailwind CSS, HTML5, CSS3' },
+      { label: 'Back end', items: 'Node.js, Express, REST APIs, JWT authentication' },
+      {
+        label: 'Databases',
+        items:
+          'PostgreSQL, PL/pgSQL, SQL Server (T-SQL), Supabase; schema design, partitioning, triggers, stored procedures, materialized views',
+      },
+      {
+        label: 'Testing and QA',
+        items:
+          'Jest, Vitest, Supertest, React Testing Library, Playwright, Postman, test case design and traceability, ISO/IEC 25010',
+      },
+      { label: 'Tools', items: 'Git, GitHub, GitHub Actions, Docker Compose, ESLint, Prettier' },
+      { label: 'Methodologies', items: 'Scrum, Kanban, user stories, Definition of Done' },
+    ],
+    community: [
+      {
+        title: 'Cybersecurity Instructor',
+        org: 'ULACIT Community Service Program (TCU)',
+        place: 'Remote',
+        period: 'Oct – Nov 2026',
+        details: [
+          'Taught cybersecurity courses for 7 weeks (152 hours) to participants aged 12 to 35, with another student.',
+          'Co-created exams, labs and presentations on attack types, assets, risk (likelihood and impact), phishing links, malware and man-in-the-middle attacks.',
+        ],
+      },
+    ],
+    certifications: [
+      { name: 'Networking Basics', org: 'Cisco Networking Academy', date: 'Aug 2025' },
+    ],
+  },
   projects: buildProjects({
     'brujula-vocacional': {
       title: 'Brújula Vocacional',
@@ -160,9 +239,8 @@ export const en: SiteContent = {
         "Parking management for ULACIT: it replaces the guards' paper log with live availability per lot and zone, a virtual QR card for students and staff, and invitation links for visitors to reserve a spot. Built by a four-person team in an agile methodologies course; my part was email delivery with Resend, including a button to resend access links, and testing that flow.",
       role: 'Implemented email delivery with Resend (use case CU-38), added a button to resend access links when sending fails, and tested that flow end to end.',
       highlights: [
-        'Public availability page with a campus map, refreshed automatically.',
-        'Role-based areas for members, guards and administrators, with a virtual QR card and visitor invitations.',
-        'Email delivery through Resend, with a fallback to resend the access link from the admin panel.',
+        'The team delivered the 26 "Must" use cases: public availability with a campus map, role-based areas for members, guards and administrators, a virtual QR card and visitor invitations.',
+        'My part: email delivery through Resend (CU-38) and a button to resend the access link from the admin panel when sending fails, tested end to end.',
       ],
       caption: 'UPark / web app',
       alts: {

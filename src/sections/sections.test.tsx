@@ -12,7 +12,7 @@ const en = getContent('en');
 describe('Hero', () => {
   it('links to the projects and opens social profiles safely in a new tab', () => {
     renderWithProviders(<Hero id="intro" index={0} />);
-    expect(screen.getByRole('link', { name: 'View projects' })).toHaveAttribute('href', '#work');
+    expect(screen.getByRole('link', { name: 'View projects' })).toHaveAttribute('href', '/#work');
 
     const github = screen.getByRole('link', { name: /github\s*\(opens in a new tab\)/i });
     expect(github).toHaveAttribute('target', '_blank');
@@ -27,7 +27,7 @@ describe('SelectedWork', () => {
     const index = screen.getByRole('navigation', { name: /selected work/i });
     const links = within(index).getAllByRole('link');
     expect(links).toHaveLength(en.projects.length);
-    expect(links[0]).toHaveAttribute('href', `#project-${en.projects[0]?.slug ?? ''}`);
+    expect(links[0]).toHaveAttribute('href', `/#project-${en.projects[0]?.slug ?? ''}`);
   });
 
   it('renders one article per project, alternating sides', () => {

@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { NeonDivider } from '@/components/effects/NeonDivider';
 import { PerspectiveGrid } from '@/components/effects/PerspectiveGrid';
 import { SECTIONS } from '@/config/sections';
+import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useLocale } from '@/i18n/useLocale';
 
 /**
@@ -10,6 +11,7 @@ import { useLocale } from '@/i18n/useLocale';
  */
 export function HomePage() {
   const { content } = useLocale();
+  useDocumentMeta(content.meta.title, content.meta.description);
 
   const dividerBefore = (index: number) => {
     const section = SECTIONS[index];

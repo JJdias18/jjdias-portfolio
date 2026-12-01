@@ -1,0 +1,25 @@
+/*
+ * Print styles. Only the resume is meant to be printed; it already hides its toolbar with
+ * `print:hidden`. These rules set the page box and keep colours as designed.
+ */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in 0.55in;
+  }
+
+  html,
+  body {
+    background: var(--theme-bg);
+  }
+
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Site chrome never belongs on paper. */
+  [data-testid='hud'] {
+    display: none;
+  }
+}
