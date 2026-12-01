@@ -12,7 +12,7 @@ export type RichText = readonly (string | { readonly mark: string })[];
 
 // ── Projects ──────────────────────────────────────────────────────────────
 
-export type ProjectSlug = 'brujula-vocacional' | 'brewery' | 'upark' | 'jjdias-com';
+export type ProjectSlug = 'brujula-vocacional' | 'brewery' | 'upark' | 'joaquindias-com';
 
 /** A screenshot exported at several widths: `${src}-${width}.webp`. */
 export interface ScreenAsset {

@@ -1,4 +1,4 @@
-# jjdias.com
+# joaquindias.com
 
 [![CI](https://github.com/JJdias18/jjdias-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/JJdias18/jjdias-portfolio/actions/workflows/ci.yml)
 

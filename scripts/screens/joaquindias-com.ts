@@ -5,7 +5,7 @@
 import type { ScreenTarget } from './types.ts';
 
 const target: ScreenTarget = {
-  slug: 'jjdias-com',
+  slug: 'joaquindias-com',
   baseUrl: 'http://localhost:5173',
   viewport: { width: 1440, height: 900 },
   widths: [720, 1440],

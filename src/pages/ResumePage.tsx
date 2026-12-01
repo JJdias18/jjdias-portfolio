@@ -64,7 +64,7 @@ export function ResumePage() {
           <p className="mt-1.5 font-mono text-label text-muted">
             {[
               profile.email,
-              'jjdias.com',
+              'joaquindias.com',
               profile.links.github.label,
               profile.links.linkedin.label,
               profile.location,

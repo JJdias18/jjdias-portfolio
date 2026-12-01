@@ -31,7 +31,7 @@ describe('routes', () => {
 
   it('serves the styleguide in development', async () => {
     renderAt('/dev/styleguide');
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('jjdias.com');
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('joaquindias.com');
     expect(screen.getByText('Palette · crimson')).toBeInTheDocument();
   });
 
@@ -66,7 +66,7 @@ describe('project page', () => {
     renderAt('/project/brujula-vocacional');
     const nav = await screen.findByRole('navigation', { name: /previous project/i });
     const links = within(nav).getAllByRole('link');
-    expect(links[0]).toHaveAttribute('href', '/project/jjdias-com');
+    expect(links[0]).toHaveAttribute('href', '/project/joaquindias-com');
     expect(links[1]).toHaveAttribute('href', '/project/brewery');
   });
 
@@ -90,7 +90,7 @@ describe('resume page', () => {
   it('publishes only public contact details', async () => {
     renderAt('/resume');
     await screen.findByRole('heading', { level: 1 });
-    expect(document.body).toHaveTextContent('contacto@jjdias.com');
+    expect(document.body).toHaveTextContent('contacto@joaquindias.com');
     expect(document.body).not.toHaveTextContent(/\+506|7108|outlook/i);
   });
 

@@ -51,19 +51,19 @@ export const PROJECTS: readonly ProjectData[] = [
     },
   },
   {
-    slug: 'jjdias-com',
+    slug: 'joaquindias-com',
     stack: ['React', 'TypeScript', 'Cloudflare Workers', 'D1'],
     links: {
       repo: 'https://github.com/JJdias18/jjdias-portfolio',
-      live: 'https://jjdias.com',
+      live: 'https://joaquindias.com',
     },
     preview: {
       kind: 'browser',
-      url: 'jjdias.com',
+      url: 'joaquindias.com',
       screens: [
-        screen('jjdias-com', 'home'),
-        screen('jjdias-com', 'work'),
-        screen('jjdias-com', 'about'),
+        screen('joaquindias-com', 'home'),
+        screen('joaquindias-com', 'work'),
+        screen('joaquindias-com', 'about'),
       ],
     },
   },

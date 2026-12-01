@@ -2,7 +2,7 @@
   "name": "jjdias-portfolio",
   "private": true,
   "version": "0.1.0",
-  "description": "Personal portfolio of José Joaquín Dias — jjdias.com",
+  "description": "Personal portfolio of José Joaquín Dias — joaquindias.com",
   "type": "module",
   "license": "MIT",
   "author": "José Joaquín Dias",
@@ -24,8 +24,8 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build",
     "screens": "node scripts/capture-screens.ts",
     "cf-typegen": "wrangler types worker/worker-configuration.d.ts",
-    "db:migrate:local": "wrangler d1 migrations apply jjdias-contact --local",
-    "db:migrate:remote": "wrangler d1 migrations apply jjdias-contact --remote"
+    "db:migrate:local": "wrangler d1 migrations apply joaquindias-contact --local",
+    "db:migrate:remote": "wrangler d1 migrations apply joaquindias-contact --remote"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",
