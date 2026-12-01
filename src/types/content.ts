@@ -70,6 +70,27 @@ export interface SectionCopy {
   dividerHint: string;
 }
 
+/** Words inside the database diagrams. Table and column names stay as in the schema. */
+export interface DiagramCopy {
+  purchasing: string;
+  production: string;
+  sales: string;
+  traceability: string;
+  partitioned: string;
+  previousYears: string;
+  currentYear: string;
+  fallback: string;
+  archived: string;
+  pruning: string;
+  sessionA: string;
+  sessionB: string;
+  locksRow: string;
+  waits: string;
+  commits: string;
+  rechecks: string;
+  rejected: string;
+}
+
 export interface TimelineItem {
   period: string;
   org: string;
@@ -105,6 +126,7 @@ export interface SiteContent {
     repository: string;
     hudHint: string;
     figure: string;
+    diagrams: DiagramCopy;
   };
   about: {
     heading: string;

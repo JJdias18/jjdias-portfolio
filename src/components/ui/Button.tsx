@@ -15,10 +15,20 @@ interface BaseProps {
 }
 
 type AsButton = BaseProps &
-  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof BaseProps> & { href?: never; to?: never };
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof BaseProps> & {
+    href?: never;
+    to?: never;
+    external?: never;
+  };
 type AsAnchor = BaseProps &
-  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof BaseProps> & { href: string; to?: never };
-type AsRouterLink = BaseProps & Omit<LinkProps, keyof BaseProps> & { href?: never };
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof BaseProps> & {
+    href: string;
+    to?: never;
+    /** Opens in a new tab without giving the target page access to window.opener. */
+    external?: boolean;
+  };
+type AsRouterLink = BaseProps &
+  Omit<LinkProps, keyof BaseProps> & { href?: never; external?: never };
 
 /** Renders a router link with `to`, a plain anchor with `href`, or a button otherwise. */
 export type ButtonProps = AsButton | AsAnchor | AsRouterLink;
@@ -78,8 +88,14 @@ export function Button(props: ButtonProps) {
   }
 
   if ('href' in rest && rest.href !== undefined) {
+    const { external, ...anchorProps } = rest;
     return (
-      <a {...rest} className={classes} data-variant={variant}>
+      <a
+        {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+        {...anchorProps}
+        className={classes}
+        data-variant={variant}
+      >
         {label}
       </a>
     );
