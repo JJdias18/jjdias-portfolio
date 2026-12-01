@@ -1,27 +1,48 @@
-import { LanguageSwitch } from '@/components/layout/LanguageSwitch';
-import { StatusPill } from '@/components/ui/StatusPill';
-import { profile } from '@/content';
+import { Fragment } from 'react';
+import { NeonDivider } from '@/components/effects/NeonDivider';
+import { SECTIONS } from '@/config/sections';
 import { useLocale } from '@/i18n/useLocale';
 
 /**
- * Temporary home page that previews the localized content. Sections are composed here in
- * the layout phase.
+ * Renders the sections from the config with a neon divider before each one. The hero and
+ * the first divider share a container so the hero's perspective grid can meet that line.
  */
 export function HomePage() {
   const { content } = useLocale();
 
+  const dividerBefore = (index: number) => {
+    const section = SECTIONS[index];
+    if (!section || index === 0) return null;
+    const copy = content.sections[section.id];
+    return (
+      <NeonDivider
+        from={index - 1}
+        to={index}
+        label={copy.label}
+        hint={copy.dividerHint}
+        direction={index % 2 === 1 ? 'down' : 'up'}
+      />
+    );
+  };
+
   return (
-    <main className="mx-auto flex min-h-dvh max-w-page flex-col justify-center gap-6 px-6 py-16">
-      <LanguageSwitch className="self-end" />
-      <StatusPill className="self-start">{content.hero.status}</StatusPill>
-      <h1 className="type-display text-display-hero">
-        {profile.name.first}
-        <br />
-        {profile.name.last}
-        <span className="text-accent">.</span>
-      </h1>
-      <p className="font-mono text-lead text-accent">{content.hero.subtitle}</p>
-      <p className="max-w-xl text-muted">{content.hero.bio}</p>
+    <main id="main" tabIndex={-1} className="outline-none">
+      {SECTIONS.map(({ id, Component }, index) => {
+        if (index === 0) {
+          return (
+            <div key={id} className="relative">
+              <Component id={id} index={index} />
+              {dividerBefore(1)}
+            </div>
+          );
+        }
+        return (
+          <Fragment key={id}>
+            {index > 1 && dividerBefore(index)}
+            <Component id={id} index={index} />
+          </Fragment>
+        );
+      })}
     </main>
   );
 }
