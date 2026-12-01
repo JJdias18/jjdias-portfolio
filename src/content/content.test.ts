@@ -1,7 +1,8 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getContent } from '.';
+import { siteConfig } from '@/config/site';
 import { PROJECTS } from './projects';
 import { LOCALES, type SiteContent } from '@/types/content';
 
@@ -76,5 +77,14 @@ describe('content', () => {
           ),
     );
     expect(missing).toEqual([]);
+  });
+});
+
+describe('sitemap', () => {
+  it('lists every public page and project on the production domain', () => {
+    const sitemap = readFileSync(join(PUBLIC_DIR, 'sitemap.xml'), 'utf8');
+    const urls = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map((match) => match[1]);
+    const expected = ['/', '/resume', ...PROJECTS.map((project) => `/project/${project.slug}`)];
+    expect(urls).toEqual(expected.map((path) => new URL(path, siteConfig.siteUrl).href));
   });
 });
