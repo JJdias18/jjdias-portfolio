@@ -189,6 +189,8 @@
   font-stretch: var(--type-display-stretch);
   letter-spacing: var(--type-display-tracking);
   text-transform: uppercase;
+  /* Last resort on very narrow screens: break a word that is wider than the line. */
+  overflow-wrap: break-word;
 }
 
 /* Sentence-case headings. */

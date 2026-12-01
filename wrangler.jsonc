@@ -16,7 +16,7 @@
     {
       "binding": "DB",
       "database_name": "joaquindias-contact",
-      // Replaced with the real id after `wrangler d1 create joaquindias-contact` (see README).
+      // Replaced with the real id after `wrangler d1 create joaquindias-contact` (docs/deployment.md).
       // Local development and tests use a local SQLite database and ignore it.
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations",

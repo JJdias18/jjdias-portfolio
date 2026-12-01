@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { BrowserPreview } from './BrowserPreview';
 import { DiagramPreview } from './DiagramPreview';
 import { PreviewFrame } from './PreviewFrame';
+import { BreakableText } from '@/components/ui/BreakableText';
 import { Button } from '@/components/ui/Button';
 import { useLocale } from '@/i18n/useLocale';
 import { cx } from '@/lib/cx';
@@ -51,7 +52,7 @@ export function ProjectBlock({ project, position, total }: ProjectBlockProps) {
               <span className="text-accent">{number}</span> / {padIndex(total)}
             </p>
             <h3 id={titleId} className="mt-3 type-display text-display-project">
-              {project.title}
+              <BreakableText>{project.title}</BreakableText>
             </h3>
             <span
               aria-hidden="true"
@@ -65,9 +66,14 @@ export function ProjectBlock({ project, position, total }: ProjectBlockProps) {
             </dl>
             <p className="mt-5.5 max-w-105 text-ui leading-[1.7] text-muted">{project.summary}</p>
             <div className="mt-7 flex flex-wrap gap-2.5">
-              <Button variant="secondary" to={`/project/${project.slug}`} trailing="→">
+              {/* The name starts with the visible label (WCAG 2.5.3) and says which case. */}
+              <Button
+                variant="secondary"
+                to={`/project/${project.slug}`}
+                trailing="→"
+                aria-label={`${work.viewCase}: ${project.title}`}
+              >
                 {work.viewCase}
-                <span className="sr-only">: {project.title}</span>
               </Button>
               {external && (
                 <Button variant="ghost" href={external} external trailing="↗">

@@ -6,7 +6,7 @@ import { useLocale } from '@/i18n/useLocale';
 export function NotFoundPage() {
   const { content } = useLocale();
   const { notFound } = content;
-  useDocumentMeta(`${notFound.title} · ${profile.name.full}`);
+  useDocumentMeta({ title: `${notFound.title} · ${profile.name.full}`, path: null });
 
   return (
     <main id="main" tabIndex={-1} className="outline-none">
