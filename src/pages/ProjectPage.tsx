@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { Link, useParams } from 'react-router';
 import { NotFoundPage } from './NotFoundPage';
 import { DIAGRAMS } from '@/components/diagrams/registry';
+import { BreakableText } from '@/components/ui/BreakableText';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
@@ -51,7 +52,7 @@ function ProjectCase({ project, index }: { project: Project; index: number }) {
           <span className="text-accent">{number}</span> / {padIndex(total)} · {project.type}
         </p>
         <h1 id={titleId} className="mt-3 type-display text-display-project lg:text-display-hero">
-          {project.title}
+          <BreakableText>{project.title}</BreakableText>
         </h1>
         <span aria-hidden="true" className="mt-6 block h-0.75 w-16 bg-neon shadow-neon-soft" />
 
@@ -169,7 +170,7 @@ function ProjectCase({ project, index }: { project: Project; index: number }) {
         {previous && next && (
           <nav
             aria-label={`${projectPage.previous} / ${projectPage.next}`}
-            className="mt-20 grid gap-4 border-t border-line pt-8 sm:grid-cols-2"
+            className="mt-20 grid grid-cols-1 gap-4 border-t border-line pt-8 sm:grid-cols-2"
           >
             <Link to={`/project/${previous.slug}`} className="group flex flex-col gap-1.5">
               <span className={LABEL}>
@@ -177,7 +178,7 @@ function ProjectCase({ project, index }: { project: Project; index: number }) {
                 {projectPage.previous}
               </span>
               <span className="type-display text-heading group-hover:text-accent">
-                {previous.title}
+                <BreakableText>{previous.title}</BreakableText>
               </span>
             </Link>
             <Link
@@ -189,7 +190,7 @@ function ProjectCase({ project, index }: { project: Project; index: number }) {
                 <span aria-hidden="true"> →</span>
               </span>
               <span className="type-display text-heading group-hover:text-accent">
-                {next.title}
+                <BreakableText>{next.title}</BreakableText>
               </span>
             </Link>
           </nav>

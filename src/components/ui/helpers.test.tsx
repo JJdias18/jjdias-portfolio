@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { AccentTail } from './AccentTail';
+import { BreakableText } from './BreakableText';
 import { ResponsiveImage } from './ResponsiveImage';
 import { RichTextView } from './RichTextView';
 
@@ -49,5 +50,22 @@ describe('ResponsiveImage', () => {
     expect(image).toHaveAttribute('src', '/images/projects/demo/home-1440.webp');
     expect(image).toHaveAttribute('loading', 'lazy');
     expect(image).toHaveAttribute('width', '1440');
+  });
+});
+
+describe('BreakableText', () => {
+  it('offers a line break before each inner dot without changing the text', () => {
+    const { container } = render(
+      <h1>
+        <BreakableText>joaquindias.com</BreakableText>
+      </h1>,
+    );
+    expect(container.querySelectorAll('wbr')).toHaveLength(1);
+    expect(screen.getByRole('heading')).toHaveTextContent('joaquindias.com');
+  });
+
+  it('leaves text without inner dots untouched', () => {
+    const { container } = render(<BreakableText>Selected work.</BreakableText>);
+    expect(container.querySelector('wbr')).toBeNull();
   });
 });

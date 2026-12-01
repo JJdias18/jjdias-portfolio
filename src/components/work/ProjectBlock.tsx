@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { BrowserPreview } from './BrowserPreview';
 import { DiagramPreview } from './DiagramPreview';
 import { PreviewFrame } from './PreviewFrame';
+import { BreakableText } from '@/components/ui/BreakableText';
 import { Button } from '@/components/ui/Button';
 import { useLocale } from '@/i18n/useLocale';
 import { cx } from '@/lib/cx';
@@ -51,7 +52,7 @@ export function ProjectBlock({ project, position, total }: ProjectBlockProps) {
               <span className="text-accent">{number}</span> / {padIndex(total)}
             </p>
             <h3 id={titleId} className="mt-3 type-display text-display-project">
-              {project.title}
+              <BreakableText>{project.title}</BreakableText>
             </h3>
             <span
               aria-hidden="true"
