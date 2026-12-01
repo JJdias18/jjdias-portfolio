@@ -2,9 +2,25 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "jjdias-portfolio",
   "compatibility_date": "2026-11-23",
-  // Static assets only for now. The /api/* Worker (main, run_worker_first, D1)
-  // is added in the backend phase.
+  "main": "./worker/index.ts",
+  "upload_source_maps": true,
+  "observability": { "enabled": true },
   "assets": {
+    "binding": "ASSETS",
+    // Unknown paths serve index.html so client-side routes (/project/…, /resume) work.
     "not_found_handling": "single-page-application",
+    // Only the API reaches the Worker; every other request is served straight from assets.
+    "run_worker_first": ["/api/*"],
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jjdias-contact",
+      // Replaced with the real id after `wrangler d1 create jjdias-contact` (see README).
+      // Local development and tests use a local SQLite database and ignore it.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // Secrets (set with `wrangler secret put`, locally in .dev.vars): TURNSTILE_SECRET_KEY, IP_HASH_SALT.
 }
