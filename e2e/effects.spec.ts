@@ -34,3 +34,33 @@ test.describe('tilt previews', () => {
     });
   });
 });
+
+test.describe('neon dividers', () => {
+  for (const width of [1440, 2000]) {
+    test(`run from edge to edge inside their band at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+      const dividers = page.locator('[data-direction]');
+      await expect(dividers).toHaveCount(3);
+
+      for (const divider of await dividers.all()) {
+        const gaps = await divider.evaluate((element) => {
+          const band = element.getBoundingClientRect();
+          const line = element.querySelector('.fx-divider-line')?.getBoundingClientRect();
+          if (!line) throw new Error('Divider without a line');
+          return {
+            left: line.left - band.left,
+            right: band.right - line.right,
+            top: line.top - band.top,
+            bottom: band.bottom - line.bottom,
+          };
+        });
+        // Both ends touch the sides; neither leaves through the top or the bottom.
+        expect(Math.abs(gaps.left)).toBeLessThan(1);
+        expect(Math.abs(gaps.right)).toBeLessThan(1);
+        expect(gaps.top).toBeGreaterThan(0);
+        expect(gaps.bottom).toBeGreaterThan(0);
+      }
+    });
+  }
+});

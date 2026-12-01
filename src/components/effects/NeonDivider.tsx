@@ -19,7 +19,8 @@ interface NeonDividerProps {
 }
 
 /**
- * Decorative band between sections: a red neon line at ±6° with a light pulse running along it
+ * Decorative band between sections: a red neon line at ±6° (shallower on wide screens, so it
+ * always runs from edge to edge) with a light pulse running along it
  * every 3.4s, a dim white companion line 16px away, and HUD labels in opposite corners saying
  * where you come from and where you go. The pulse pauses off screen and is hidden with
  * reduced motion.
@@ -36,15 +37,11 @@ export function NeonDivider({ from, to, label, hint, direction, className }: Neo
       aria-hidden="true"
       data-direction={direction}
       data-fx-paused={!inView}
-      className={cx('fx-animated relative h-50 overflow-hidden', className)}
+      className={cx('fx-divider fx-animated relative h-50 overflow-hidden', className)}
     >
-      {/* Both lines share one rotated frame, so they stay exactly parallel. */}
-      <div
-        className={cx(
-          'absolute top-1/2 right-[-10%] left-[-10%] h-0.5',
-          isDown ? '-rotate-6' : 'rotate-6',
-        )}
-      >
+      {/* Both lines share one rotated frame, so they stay exactly parallel. The frame's tilt and
+          length come from effects.css, so the line always runs from edge to edge. */}
+      <div className="fx-divider-line">
         <div className="absolute inset-0 bg-neon opacity-90 shadow-neon" />
         <span className="fx-neon-pulse" />
         <div
