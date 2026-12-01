@@ -4,6 +4,11 @@
   "compatibility_date": "2026-11-23",
   "main": "./worker/index.ts",
   "upload_source_maps": true,
+  // The site has a single public address: the custom domain. Without these keys a deploy would
+  // turn the workers.dev URL and the per-version preview URLs back on.
+  "routes": [{ "pattern": "joaquindias.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": { "enabled": true },
   "assets": {
     "binding": "ASSETS",

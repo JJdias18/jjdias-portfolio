@@ -109,8 +109,10 @@ changing it only resets the rate-limit counters.
      dashboard warns that `www` is not proxied although the record exists, deploy anyway.
    - **SSL/TLS** → **Edge Certificates** → turn on **Always Use HTTPS**. The redirect rule only
      matches `https://`, so this is what sends `http://` (apex and `www`) to HTTPS first.
-3. Optional: once the domain works, disable the `workers.dev` URL in the Worker's
-   **Domains & Routes** so the site has a single public address.
+3. `wrangler.jsonc` declares the custom domain (`routes`) and sets `workers_dev` and
+   `preview_urls` to `false`, so every deploy keeps `joaquindias.com` as the only public address.
+   Turning the `workers.dev` and preview URLs off in **Domains & Routes** only takes effect until
+   the next deploy if the config says otherwise.
 
 Docs: [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/),
 [redirect www to root](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/).
@@ -190,6 +192,9 @@ npx wrangler d1 execute joaquindias-contact --remote \
   "name": "jjdias-portfolio",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-11-23",
+  "routes": [{ "pattern": "joaquindias.com", "custom_domain": true }],
+  "workers_dev": false, // no <name>.<subdomain>.workers.dev URL
+  "preview_urls": false, // no per-version preview URLs
   "observability": { "enabled": true },
   "assets": {
     "binding": "ASSETS",
