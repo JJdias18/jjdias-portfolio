@@ -174,7 +174,7 @@ function ProjectCase({ project, index }: { project: Project; index: number }) {
         {previous && next && (
           <nav
             aria-label={`${projectPage.previous} / ${projectPage.next}`}
-            className="mt-20 grid grid-cols-1 gap-4 border-t border-line pt-8 sm:grid-cols-2"
+            className="mt-24 grid grid-cols-1 gap-4 sm:grid-cols-2"
           >
             <Link to={`/project/${previous.slug}`} className="group flex flex-col gap-1.5">
               <span className={LABEL}>
