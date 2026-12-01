@@ -36,6 +36,22 @@ describe('Button', () => {
     expect(screen.getByRole('link', { name: 'View projects' })).toHaveAttribute('href', '#work');
   });
 
+  it('opens external links in a new tab without window.opener access', () => {
+    render(
+      <Button href="https://github.com/JJdias18" external>
+        GitHub
+      </Button>,
+    );
+    const link = screen.getByRole('link', { name: 'GitHub' });
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noreferrer');
+  });
+
+  it('keeps internal anchors in the same tab', () => {
+    render(<Button href="#work">View projects</Button>);
+    expect(screen.getByRole('link')).not.toHaveAttribute('target');
+  });
+
   it('renders a router link when given to', () => {
     render(
       <MemoryRouter>
