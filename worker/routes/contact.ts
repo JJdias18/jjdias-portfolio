@@ -1,5 +1,6 @@
 import { json, methodNotAllowed } from '../lib/responses';
 import { hashIp, isRateLimited, RATE_LIMIT } from '../lib/rate-limit';
+import type { ContactNotifier } from '../lib/notify';
 import type { TurnstileVerifier } from '../lib/turnstile';
 import {
   contactRequestSchema,
@@ -13,6 +14,10 @@ const MAX_BODY_BYTES = 16 * 1024;
 
 export interface ContactDeps {
   verifyTurnstile: TurnstileVerifier;
+  /** Tells the owner about a stored message. */
+  notify: ContactNotifier;
+  /** Keeps background work alive after the response (`ctx.waitUntil`). */
+  waitUntil: (task: Promise<unknown>) => void;
 }
 
 function failure(error: ContactErrorResponse['error'], status: number, fields?: ContactField[]) {
@@ -26,12 +31,14 @@ function failure(error: ContactErrorResponse['error'], status: number, fields?: 
  * 2. honeypot: a filled hidden field gets a fake success and nothing is stored;
  * 3. rate limit per sender (salted IP hash, counted in D1);
  * 4. Turnstile token, verified with Cloudflare;
- * 5. store the message.
+ * 5. store the message;
+ * 6. notify the owner in the background: the visitor never waits for the email, and a failed
+ *    email does not fail the request because the message is already stored.
  */
 export async function handleContact(
   request: Request,
   env: Env,
-  { verifyTurnstile }: ContactDeps,
+  { verifyTurnstile, notify, waitUntil }: ContactDeps,
 ): Promise<Response> {
   if (request.method !== 'POST') return methodNotAllowed(['POST']);
 
@@ -95,6 +102,10 @@ export async function handleContact(
   } catch {
     return failure('server', 500);
   }
+
+  waitUntil(
+    notify({ name: data.name, email: data.email, message: data.message, locale: data.locale }),
+  );
 
   return json(success, 201);
 }

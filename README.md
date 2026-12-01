@@ -15,7 +15,7 @@ resume and a serverless contact API, deployed on Cloudflare Workers.
 - **Printable resume** at `/resume`, generated from the same content, two Letter pages in both
   languages.
 - **Contact form** backed by a Worker API: shared Zod validation, Cloudflare Turnstile, a honeypot,
-  rate limiting by hashed IP and storage in D1.
+  rate limiting by hashed IP, storage in D1 and an email notification for every message.
 - **Effects with rules**: transform/opacity only, paused off screen, static with
   `prefers-reduced-motion`, simplified on touch screens.
 - **Accessible**: skip link, landmarks, visible focus, labelled form errors, axe checks in CI.
@@ -50,6 +50,7 @@ flowchart LR
         worker["Worker<br/>GET /api/health<br/>POST /api/contact"]
         d1[("D1<br/>contact_messages")]
         siteverify["Turnstile<br/>siteverify"]
+        mail["Email Sending<br/>notification"]
     end
 
     visitor -->|"pages and files"| edge
@@ -57,6 +58,7 @@ flowchart LR
     edge -->|"/api/* (run_worker_first)"| worker
     worker -->|"verify token"| siteverify
     worker -->|"rate limit + insert"| d1
+    worker -.->|"after insert, in background"| mail
 ```
 
 Inside the app, content and presentation are separate:
@@ -74,7 +76,8 @@ flowchart TB
 
 The contact request goes through these checks, in order: body size → JSON and schema → honeypot
 (answers 201 but stores nothing) → rate limit (5 per hour per salted SHA-256 hash of the IP, counted
-in D1) → Turnstile siteverify (fails closed) → insert.
+in D1) → Turnstile siteverify (fails closed) → insert → email notification in the background
+(`ctx.waitUntil`; a failed email is logged and never fails the request).
 
 ## Getting started
 
@@ -116,7 +119,7 @@ always-pass Turnstile test keys; see [`.env.example`](./.env.example) and
 | Layer              | Tool                                        | What it covers                                                                                                         |
 | ------------------ | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Unit and component | Vitest + Testing Library (jsdom)            | Hooks, UI primitives, sections, routes, content parity between EN and ES                                               |
-| Worker             | Vitest + `@cloudflare/vitest-plugin`        | `/api/*` in workerd with a real local D1: validation, honeypot, rate limit, Turnstile, storage                         |
+| Worker             | Vitest + `@cloudflare/vitest-plugin`        | `/api/*` in workerd with a real local D1: validation, honeypot, rate limit, Turnstile, storage, email                  |
 | End to end         | Playwright (desktop 1440 px, mobile 390 px) | Navigation and scroll restoration, language switch, HUD, tilt and reduced motion, contact form, no horizontal overflow |
 | Accessibility      | `@axe-core/playwright`                      | WCAG 2.2 A/AA rules on home (EN and ES), case pages, resume and 404                                                    |
 | Performance budget | `scripts/check-bundle-size.ts`              | Initial JS ≤ 150 kB, initial CSS ≤ 12 kB, any lazy chunk ≤ 25 kB (gzip)                                                |

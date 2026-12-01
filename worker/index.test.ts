@@ -1,8 +1,15 @@
 import { env, exports } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  buildNotificationEmail,
+  createEmailNotifier,
+  NOTIFY_FROM,
+  type ContactNotification,
+  type ContactNotifier,
+} from './lib/notify';
 import { hashIp, isRateLimited, RATE_LIMIT } from './lib/rate-limit';
 import { createTurnstileVerifier, type TurnstileVerifier } from './lib/turnstile';
-import { handleContact } from './routes/contact';
+import { handleContact, type ContactDeps } from './routes/contact';
 import type { ContactRequest } from '../shared/schemas/contact';
 
 const valid: ContactRequest = {
@@ -22,6 +29,21 @@ function contactRequest(body: unknown, ip = '203.0.113.7') {
 
 const pass: TurnstileVerifier = () => Promise.resolve(true);
 const fail: TurnstileVerifier = () => Promise.resolve(false);
+const noNotify: ContactNotifier = () => Promise.resolve();
+
+/** Handler dependencies; background tasks are collected so tests can await them. */
+function deps(overrides: Partial<ContactDeps> = {}) {
+  const background: Promise<unknown>[] = [];
+  return {
+    verifyTurnstile: pass,
+    notify: noNotify,
+    waitUntil: (task: Promise<unknown>) => {
+      background.push(task);
+    },
+    ...overrides,
+    background,
+  };
+}
 
 async function storedMessages() {
   const { results } = await env.DB.prepare('SELECT * FROM contact_messages').all();
@@ -65,7 +87,7 @@ describe('routing', () => {
 
 describe('POST /api/contact', () => {
   it('stores a valid message and answers 201', async () => {
-    const response = await handleContact(contactRequest(valid), env, { verifyTurnstile: pass });
+    const response = await handleContact(contactRequest(valid), env, deps());
     expect(response.status).toBe(201);
     expect(await response.json()).toEqual({ ok: true });
 
@@ -75,7 +97,7 @@ describe('POST /api/contact', () => {
   });
 
   it('never stores the raw IP address', async () => {
-    await handleContact(contactRequest(valid), env, { verifyTurnstile: pass });
+    await handleContact(contactRequest(valid), env, deps());
     const [row] = await storedMessages();
     expect(JSON.stringify(row)).not.toContain('203.0.113.7');
     expect(row?.ip_hash).toBe(await hashIp('203.0.113.7', env.IP_HASH_SALT));
@@ -85,7 +107,7 @@ describe('POST /api/contact', () => {
     const response = await handleContact(
       contactRequest({ ...valid, email: 'not-an-email', message: 'short' }),
       env,
-      { verifyTurnstile: pass },
+      deps(),
     );
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({
@@ -97,13 +119,13 @@ describe('POST /api/contact', () => {
   });
 
   it('rejects malformed JSON and oversized bodies', async () => {
-    const malformed = await handleContact(contactRequest('{nope'), env, { verifyTurnstile: pass });
+    const malformed = await handleContact(contactRequest('{nope'), env, deps());
     expect(malformed.status).toBe(400);
 
     const huge = await handleContact(
       contactRequest({ ...valid, message: 'x'.repeat(20_000) }),
       env,
-      { verifyTurnstile: pass },
+      deps(),
     );
     expect(huge.status).toBe(413);
   });
@@ -113,7 +135,7 @@ describe('POST /api/contact', () => {
     const response = await handleContact(
       contactRequest({ ...valid, website: 'https://spam.example' }),
       env,
-      { verifyTurnstile: verify },
+      deps({ verifyTurnstile: verify }),
     );
     expect(response.status).toBe(201);
     expect(verify).not.toHaveBeenCalled();
@@ -121,7 +143,11 @@ describe('POST /api/contact', () => {
   });
 
   it('rejects a failed Turnstile challenge', async () => {
-    const response = await handleContact(contactRequest(valid), env, { verifyTurnstile: fail });
+    const response = await handleContact(
+      contactRequest(valid),
+      env,
+      deps({ verifyTurnstile: fail }),
+    );
     expect(response.status).toBe(403);
     expect(await response.json()).toMatchObject({ error: 'turnstile' });
     expect(await storedMessages()).toHaveLength(0);
@@ -129,24 +155,132 @@ describe('POST /api/contact', () => {
 
   it('passes the visitor IP to Turnstile', async () => {
     const verify = vi.fn(pass);
-    await handleContact(contactRequest(valid), env, { verifyTurnstile: verify });
+    await handleContact(contactRequest(valid), env, deps({ verifyTurnstile: verify }));
     expect(verify).toHaveBeenCalledWith(valid.turnstileToken, '203.0.113.7');
   });
 
   it(`rate limits after ${RATE_LIMIT.max} messages per hour from the same sender`, async () => {
     for (let i = 0; i < RATE_LIMIT.max; i += 1) {
-      const ok = await handleContact(contactRequest(valid), env, { verifyTurnstile: pass });
+      const ok = await handleContact(contactRequest(valid), env, deps());
       expect(ok.status).toBe(201);
     }
-    const limited = await handleContact(contactRequest(valid), env, { verifyTurnstile: pass });
+    const limited = await handleContact(contactRequest(valid), env, deps());
     expect(limited.status).toBe(429);
     expect(limited.headers.get('Retry-After')).toBe('3600');
 
     // Other senders are not affected.
-    const other = await handleContact(contactRequest(valid, '198.51.100.9'), env, {
-      verifyTurnstile: pass,
-    });
+    const other = await handleContact(contactRequest(valid, '198.51.100.9'), env, deps());
     expect(other.status).toBe(201);
+  });
+});
+
+describe('contact notification', () => {
+  it('notifies the owner in the background after storing the message', async () => {
+    const notify = vi.fn(noNotify);
+    const handlerDeps = deps({ notify });
+    const response = await handleContact(
+      contactRequest({ ...valid, locale: 'es' }),
+      env,
+      handlerDeps,
+    );
+
+    expect(response.status).toBe(201);
+    expect(handlerDeps.background).toHaveLength(1);
+    expect(notify).toHaveBeenCalledWith({
+      name: valid.name,
+      email: valid.email,
+      message: valid.message,
+      locale: 'es',
+    });
+    expect(await storedMessages()).toHaveLength(1);
+  });
+
+  it('keeps the message and answers 201 when the email cannot be sent', async () => {
+    const send = vi.fn(() => Promise.reject(new Error('E_DELIVERY_FAILED')));
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const handlerDeps = deps({
+      notify: createEmailNotifier({ send }, 'owner@example.com'),
+    });
+
+    const response = await handleContact(contactRequest(valid), env, handlerDeps);
+    await Promise.all(handlerDeps.background);
+
+    expect(response.status).toBe(201);
+    expect(send).toHaveBeenCalledOnce();
+    expect(errorLog).toHaveBeenCalledOnce();
+    expect(String(errorLog.mock.calls[0]?.[0])).not.toContain(valid.message);
+    expect(await storedMessages()).toHaveLength(1);
+    errorLog.mockRestore();
+  });
+
+  it('does not notify for rejected or discarded submissions', async () => {
+    const notify = vi.fn(noNotify);
+    await handleContact(contactRequest({ ...valid, email: 'nope' }), env, deps({ notify }));
+    await handleContact(contactRequest({ ...valid, website: 'bot' }), env, deps({ notify }));
+    await handleContact(contactRequest(valid), env, deps({ notify, verifyTurnstile: fail }));
+    for (let i = 0; i < RATE_LIMIT.max; i += 1) {
+      await handleContact(contactRequest(valid), env, deps());
+    }
+    await handleContact(contactRequest(valid), env, deps({ notify }));
+
+    expect(notify).not.toHaveBeenCalled();
+  });
+});
+
+describe('buildNotificationEmail', () => {
+  const message: ContactNotification = {
+    name: 'Ada Lovelace',
+    email: 'ada@example.com',
+    message: 'Hello!\n<b>Not HTML</b>',
+    locale: 'en',
+  };
+
+  it('sends plain text to the owner with the visitor as Reply-To', () => {
+    const email = buildNotificationEmail(message, 'owner@example.com', new Date(0));
+    expect(email).toMatchObject({
+      from: NOTIFY_FROM,
+      to: 'owner@example.com',
+      replyTo: { name: 'Ada Lovelace', email: 'ada@example.com' },
+      subject: 'New message from Ada Lovelace · joaquindias.com',
+    });
+    expect(email.html).toBeUndefined();
+    expect(email.text).toContain('Hello!\n<b>Not HTML</b>');
+    expect(email.text).toContain('Received: 1970-01-01T00:00:00.000Z');
+  });
+
+  it('keeps visitor input out of header lines and caps the subject', () => {
+    const email = buildNotificationEmail(
+      { ...message, name: `Eve\r\nBcc: victim@example.com${'x'.repeat(100)}` },
+      'owner@example.com',
+    );
+    expect(email.subject).not.toMatch(/[\r\n]/);
+    expect(email.subject.length).toBeLessThan(100);
+    expect(email.replyTo).toMatchObject({ name: expect.not.stringMatching(/[\r\n]/) as string });
+  });
+});
+
+describe('createEmailNotifier', () => {
+  const message: ContactNotification = {
+    name: 'Ada',
+    email: 'ada@example.com',
+    message: 'Hello there, this is a test.',
+    locale: 'en',
+  };
+
+  it('sends through the binding to the configured recipient', async () => {
+    const send = vi.fn(() => Promise.resolve({ messageId: 'id' }));
+    await createEmailNotifier({ send }, 'owner@example.com')(message);
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: 'owner@example.com' }));
+  });
+
+  it('skips with a warning when no recipient is configured', async () => {
+    const send = vi.fn();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await createEmailNotifier({ send }, '')(message);
+    await createEmailNotifier({ send }, undefined)(message);
+    expect(send).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
   });
 });
 

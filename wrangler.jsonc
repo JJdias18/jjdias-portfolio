@@ -22,5 +22,12 @@
       "migrations_dir": "migrations",
     },
   ],
-  // Secrets (set with `wrangler secret put`, locally in .dev.vars): TURNSTILE_SECRET_KEY, IP_HASH_SALT.
+  // Email notifications for new contact messages (Cloudflare Email Sending). The recipient is the
+  // secret CONTACT_NOTIFY_TO, so no personal address lives in this file. Locally the binding is
+  // simulated: emails are logged, never sent.
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["notifications@joaquindias.com"] },
+  ],
+  // Secrets (set with `wrangler secret put`, locally in .dev.vars): TURNSTILE_SECRET_KEY,
+  // IP_HASH_SALT, CONTACT_NOTIFY_TO.
 }
