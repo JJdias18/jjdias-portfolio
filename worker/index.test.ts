@@ -40,6 +40,16 @@ describe('routing', () => {
     expect(response.headers.get('Cache-Control')).toBe('no-store');
   });
 
+  it('sends security headers with every API response', async () => {
+    const response = await exports.default.fetch('https://joaquindias.com/api/health');
+    expect(response.headers.get('Content-Security-Policy')).toBe(
+      "default-src 'none'; frame-ancestors 'none'",
+    );
+    expect(response.headers.get('Strict-Transport-Security')).toContain('max-age=31536000');
+    expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(response.headers.get('Referrer-Policy')).toBe('no-referrer');
+  });
+
   it('returns JSON 404 for unknown API routes', async () => {
     const response = await exports.default.fetch('https://joaquindias.com/api/nope');
     expect(response.status).toBe(404);
