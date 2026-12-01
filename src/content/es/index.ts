@@ -1,0 +1,180 @@
+import { buildProjects } from '../projects';
+import type { SiteContent } from '@/types/content';
+
+export const es: SiteContent = {
+  locale: 'es',
+  meta: {
+    title: 'José Joaquín Dias · Desarrollador de software',
+    description:
+      'José Joaquín Dias, estudiante de Ingeniería Informática y desarrollador de software de Costa Rica. Aplicaciones web full-stack respaldadas por pruebas automatizadas.',
+  },
+  nav: {
+    work: 'Proyectos',
+    about: 'Sobre mí',
+    resume: 'Currículum',
+    contact: 'Contacto',
+    language: 'Idioma',
+    skipToContent: 'Saltar al contenido',
+    opensInNewTab: '(se abre en otra pestaña)',
+  },
+  sections: {
+    intro: { label: 'Inicio', hud: 'Inicio', dividerHint: '' },
+    work: { label: 'Proyectos destacados', hud: 'Proyectos', dividerHint: 'Sigue ↘' },
+    about: { label: 'Sobre mí', hud: 'Sobre mí', dividerHint: '↙ Quién soy' },
+    contact: { label: 'Contacto', hud: 'Contacto', dividerHint: 'Escríbeme ↘' },
+  },
+  hero: {
+    status: 'Disponible para práctica · ene 2027',
+    subtitle: 'desarrollador de software · costa rica',
+    bio: 'Estudiante de Ingeniería Informática en ULACIT. Construyo aplicaciones web full-stack con React, Node.js y PostgreSQL, respaldadas por pruebas automatizadas. Busco una práctica en desarrollo de software a partir de enero de 2027.',
+    viewProjects: 'Ver proyectos',
+  },
+  work: {
+    title: 'Proyectos',
+    intro:
+      'Proyectos académicos y personales: aplicaciones web, bases de datos y las pruebas que las respaldan. Abre cualquiera para ver el caso completo.',
+    typeLabel: 'Tipo',
+    stackLabel: 'Stack',
+    viewCase: 'Ver caso',
+    liveSite: 'Ver sitio',
+    repository: 'Repositorio',
+    hudHint: 'Mueve el cursor sobre la vista previa',
+    figure: 'Fig.',
+  },
+  about: {
+    heading:
+      'Hola, soy José Joaquín. Estudiante de ingeniería de Costa Rica que construye aplicaciones web y se asegura de que estén probadas.',
+    buildLabel: 'Construyo',
+    buildWords: ['Apps web full-stack', 'APIs REST', 'Bases de datos', 'Pruebas automatizadas'],
+    bio: [
+      'Estudio Ingeniería Informática en ULACIT, con un promedio de 95/100 e inglés C1. Me importa el ',
+      { mark: 'software que se puede verificar' },
+      ': casos de prueba trazados a los requisitos, migraciones versionadas y revisión de código. Fuera de clases enseñé ciberseguridad a personas de 12 a 35 años en el ',
+      { mark: 'Trabajo Comunal Universitario de ULACIT' },
+      '.',
+    ],
+    timelineLabel: 'Experiencia y educación',
+    timeline: [
+      {
+        period: '2024–',
+        org: 'ULACIT',
+        role: 'Bachillerato en Ingeniería Informática (graduación prevista en 2027)',
+      },
+      {
+        period: '2026',
+        org: 'ULACIT, Trabajo Comunal (TCU)',
+        role: 'Instructor de ciberseguridad',
+      },
+      { period: '2025', org: 'Cisco Networking Academy', role: 'Networking Basics' },
+    ],
+    disciplinesLabel: 'Disciplinas',
+    disciplines: [
+      'Desarrollo front-end',
+      'Apps web full-stack',
+      'APIs y bases de datos',
+      'Calidad de software y pruebas',
+      'Ágil / Scrum',
+    ],
+    toolsLabel: 'Herramientas',
+    portraitLabel: 'José Joaquín Dias / Retrato',
+    portraitAlt: 'Retrato en blanco y negro de José Joaquín Dias.',
+  },
+  contact: {
+    heading: '¿Tienes un puesto o un proyecto en mente?',
+    text: 'Envíame un mensaje y te respondo.',
+    form: {
+      name: 'Nombre',
+      namePlaceholder: 'Tu nombre',
+      email: 'Correo',
+      emailPlaceholder: 'tu@empresa.com',
+      message: 'Mensaje',
+      messagePlaceholder: 'Cuéntame sobre el puesto o el proyecto',
+      submit: 'Enviar mensaje',
+    },
+  },
+  footer: { credits: 'Hecho con React, alojado en Cloudflare' },
+  hud: { location: 'Costa Rica · UTC−6' },
+  projects: buildProjects({
+    'brujula-vocacional': {
+      title: 'Brújula Vocacional',
+      type: 'Equipo · Académico · Caso de QA',
+      period: 'jul – ago 2026',
+      summary:
+        'Plataforma de orientación vocacional basada en el modelo RIASEC, construida como caso de calidad de software bajo ISO/IEC 25010. Lideré la arquitectura y la implementación en un equipo de cinco personas: un cliente en React y una API REST en Express sobre PostgreSQL, con 214 pruebas automatizadas (93 % de cobertura de líneas en el cliente y 90 % en el servidor) trazadas a 64 casos de prueba documentados.',
+      role: 'Responsable de la arquitectura y la implementación del código en un equipo académico de cinco personas.',
+      highlights: [
+        'Monorepo de tres capas con un cliente en React 18 y una API REST en Express sobre PostgreSQL, que entrega 7 historias de usuario: autenticación JWT por roles, autoguardado del cuestionario, cálculo RIASEC, búsqueda y comparación de carreras, reportes en PDF y un módulo de administración.',
+        'Escribí 214 pruebas automatizadas con Jest, Supertest y React Testing Library, con 93 % de cobertura de líneas en el cliente y 90 % en el servidor, trazadas a 64 casos de prueba documentados.',
+        'Diseñé la base de datos con migraciones SQL versionadas, búsqueda insensible a tildes y borrado lógico que conserva las respuestas históricas.',
+        'Apliqué estándares de código con ESLint (Airbnb), Prettier y pull requests; PostgreSQL corriendo en Docker Compose.',
+      ],
+      caption: 'Brújula Vocacional / aplicación web',
+      alts: {
+        questionnaire:
+          'Cuestionario en la pregunta 21 de 30, con una escala de respuesta del 1 al 5 y una barra de progreso por tipo de interés.',
+        results:
+          'Página de resultado con una barra por cada tipo de interés RIASEC, el puntaje de cada uno y el código Holland ICR.',
+        careers: 'Catálogo de carreras con buscador y filtros por área académica.',
+      },
+    },
+    brewery: {
+      title: 'Sistema de gestión para cervecería',
+      type: 'Equipo · Académico · Afinamiento de BD',
+      period: 'may – ago 2026',
+      summary:
+        'Afinamiento de la base de datos del sistema de gestión de una cervecería, en un equipo de seis personas: esquema rediseñado a tercera forma normal con trazabilidad de lotes, particionamiento por rango de fechas de las tablas históricas y triggers en PL/pgSQL que mantienen el inventario consistente con ventas concurrentes.',
+      role: 'Participé en todas las fases, desde el diagnóstico hasta la implementación, en un equipo académico de seis personas.',
+      highlights: [
+        'Rediseño del esquema relacional a tercera forma normal y módulos de ventas y compras, con trazabilidad de lotes desde la materia prima hasta el cliente.',
+        'Particionamiento por rango de fechas de cuatro tablas históricas y archivo de los periodos cerrados con DETACH PARTITION.',
+        'Triggers en PL/pgSQL que actualizan el inventario en cada venta o compra, con bloqueo a nivel de fila para evitar sobreventa en transacciones concurrentes.',
+        'Vistas materializadas para los reportes de costos, inventario y ventas, refrescadas de forma concurrente sin bloquear lecturas.',
+      ],
+      caption: 'Cervecería / diagramas de base de datos',
+      alts: {
+        'brewery-schema':
+          'Modelo relacional de la cervecería: módulos de ventas y compras ligados a los lotes de producción.',
+        'brewery-partitions':
+          'Tablas históricas particionadas por rango de fechas, con los periodos cerrados separados para archivo.',
+        'brewery-inventory-trigger':
+          'Flujo del trigger de inventario: una venta bloquea la fila de existencias, verifica la disponibilidad y la actualiza en la misma transacción.',
+      },
+    },
+    upark: {
+      title: 'UPark',
+      type: 'Equipo · Académico · Ágil',
+      period: '2026',
+      summary:
+        'Gestión de parqueos para ULACIT: reemplaza la bitácora en papel de los guardas con disponibilidad en vivo por parqueo y zona, una tarjeta virtual con QR para estudiantes y personal, y enlaces de invitación para que las visitas reserven espacio. Lo construyó un equipo de cuatro personas en el curso de metodologías ágiles; mi parte fue el envío de correos con Resend, incluido un botón para reenviar el acceso, y las pruebas de ese flujo.',
+      role: 'Implementé el envío de correos con Resend (caso de uso CU-38), agregué un botón para reenviar el acceso cuando el envío falla y probé ese flujo de punta a punta.',
+      highlights: [
+        'Página pública de disponibilidad con un mapa del campus que se actualiza sola.',
+        'Áreas por rol para miembros, guardas y administración, con tarjeta virtual QR e invitaciones para visitas.',
+        'Envío de correos con Resend y la opción de reenviar el enlace de acceso desde el panel de administración.',
+      ],
+      caption: 'UPark / aplicación web',
+      alts: {
+        availability:
+          'Página pública con los espacios libres de cada parqueo sobre un mapa del campus de ULACIT.',
+        guards:
+          'Lista de guardas en el panel de administración, cada uno con un botón "Reenviar acceso".',
+        lots: 'Lista de parqueos en el panel de administración, con sus zonas y capacidad.',
+      },
+    },
+    'jjdias-com': {
+      title: 'jjdias.com',
+      type: 'Personal · Full stack',
+      period: '2026',
+      summary:
+        'Este portafolio: un sitio bilingüe con un sistema de temas basado en tokens, una API de contacto serverless y pruebas end-to-end en CI.',
+      role: 'Lo construí de punta a punta, desde el sistema de diseño hasta la API y el pipeline de CI.',
+      highlights: [
+        'Tokens de diseño y temas como variables CSS conectadas a Tailwind v4, con una regla de lint que prohíbe colores literales.',
+        'Contenido separado de la presentación, tipado por idioma y compartido por el sitio y el currículum imprimible.',
+        'Cloudflare Workers con archivos estáticos y una API de contacto sobre D1.',
+      ],
+      caption: 'jjdias.com / portafolio',
+      alts: {},
+    },
+  }),
+};
