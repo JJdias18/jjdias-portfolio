@@ -168,8 +168,8 @@ export const es: SiteContent = {
         period: 'may 2024 – 2027 (previsto)',
         details: [
           'Promedio: 95/100.',
-          // Course names as listed in the CV; official Spanish names still to be confirmed.
-          'Cursos relevantes: Software Quality Assurance Testing, Database Tuning, Software Design and Architecture, Web Application and Services Development, Data Structures and Algorithms, Software Requirements Engineering, Cloud Computing Architecture, Information Security and Data Protection.',
+          // Official ULACIT course names.
+          'Cursos relevantes: Aseguramiento de la calidad del software, Afinamiento de base de datos, Diseño y arquitectura del software, Desarrollo de aplicaciones y servicios web, Estructura de datos y algoritmos, Ingeniería en requerimientos de software, Arquitectura de la computación en la nube, Seguridad informática y protección de datos.',
         ],
       },
     ],
