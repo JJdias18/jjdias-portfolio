@@ -125,8 +125,9 @@ Docs: [Email Routing addresses](https://developers.cloudflare.com/email-routing/
 Gmail may file forwarded mail as spam while the domain is new: add a filter
 `to:contact@joaquindias.com` → **Never send it to Spam**. A message you send from the destination
 inbox itself is hidden by Gmail (it already sits in Sent), so test from another account.
-Optionally publish a DMARC record (`TXT _dmarc` → `v=DMARC1; p=none;`); step 7b adds one
-automatically if none exists.
+Step 7b publishes a DMARC record (`TXT _dmarc` → `v=DMARC1; p=reject;`) if none exists: mail that
+claims to come from `@joaquindias.com` without passing SPF or DKIM is rejected. If you skip 7b,
+publish one yourself, starting with `p=none`.
 
 ## 7b. Email notifications for new contact messages
 

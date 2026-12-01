@@ -6,6 +6,8 @@ Personal portfolio of **José Joaquín Dias**, software developer from Costa Ric
 single-page app with a token-based design system, case pages for selected projects, a printable
 resume and a serverless contact API, deployed on Cloudflare Workers.
 
+**Live site: [joaquindias.com](https://joaquindias.com)**
+
 ![Home page: the name "José Joaquín Dias" over a red perspective grid](./public/og-image.png)
 
 ## Features
