@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useLayoutEffect, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { LanguageSwitch } from '@/components/layout/LanguageSwitch';
 import { Button } from '@/components/ui/Button';
@@ -17,7 +17,9 @@ export function ResumePage() {
   const { resume } = content;
   useDocumentMeta(`${resume.title} · ${profile.name.full}`, resume.description);
 
-  useEffect(() => {
+  // Layout effect: switched and restored synchronously, before paint, so neither page flashes
+  // in the other's theme.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const previous = root.dataset.theme;
     root.dataset.theme = 'paper';

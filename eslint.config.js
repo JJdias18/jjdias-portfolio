@@ -19,6 +19,7 @@ export default defineConfig([
     'playwright-report',
     'test-results',
     'docs/design-reference',
+    'worker/worker-configuration.d.ts',
   ]),
   {
     files: ['**/*.{ts,tsx}'],

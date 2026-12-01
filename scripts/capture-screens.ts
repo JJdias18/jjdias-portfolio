@@ -52,7 +52,7 @@ async function main() {
 
     const assets = [];
     for (const screen of target.screens) {
-      await page.goto(new URL(screen.path, baseUrl).toString(), { waitUntil: 'networkidle' });
+      await page.goto(new URL(screen.path, baseUrl).toString(), { waitUntil: 'load' });
       await screen.prepare?.(page);
       // Lazy images only start loading once on screen: wait for every visible one.
       await page.waitForFunction(

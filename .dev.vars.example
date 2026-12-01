@@ -1,0 +1,10 @@
+# Local secrets for the Worker (`npm run dev`, `wrangler dev`). Copy to .dev.vars (git-ignored).
+# In production set them with `npx wrangler secret put <NAME>`; never commit real values.
+
+# Turnstile secret key. This is Cloudflare's documented test key that always passes; it only
+# accepts the dummy tokens issued by the test sitekey in .env.example.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Random salt for hashing sender IPs (rate limiting without storing IPs). Use a long random
+# value in production, e.g. `openssl rand -hex 32`.
+IP_HASH_SALT=change-me
