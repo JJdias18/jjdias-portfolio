@@ -29,6 +29,38 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="es_CR" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Structured data (schema.org): ties this site to the same person as the GitHub and
+         LinkedIn profiles. A data block, never executed, so the CSP does not apply to it.
+         Kept in sync with src/content/profile.ts by content.test.ts. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://joaquindias.com/#person",
+            "name": "José Joaquín Dias",
+            "url": "https://joaquindias.com/",
+            "image": "https://joaquindias.com/images/portrait/portrait-960.webp",
+            "jobTitle": "Software developer",
+            "address": { "@type": "PostalAddress", "addressCountry": "CR" },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "ULACIT" },
+            "sameAs": [
+              "https://github.com/JJdias18",
+              "https://www.linkedin.com/in/jos%C3%A9-dias-2279b5283/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://joaquindias.com/#website",
+            "name": "joaquindias.com",
+            "url": "https://joaquindias.com/",
+            "inLanguage": ["en", "es"],
+            "author": { "@id": "https://joaquindias.com/#person" }
+          }
+        ]
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- The display face sets the hero name (largest paint); fetch it before CSS discovers it. -->
     <link

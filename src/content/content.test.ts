@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getContent } from '.';
 import { siteConfig } from '@/config/site';
+import { profile } from './profile';
 import { PROJECTS } from './projects';
 import { LOCALES, type SiteContent } from '@/types/content';
 
@@ -86,5 +87,38 @@ describe('sitemap', () => {
     const urls = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map((match) => match[1]);
     const expected = ['/', '/resume', ...PROJECTS.map((project) => `/project/${project.slug}`)];
     expect(urls).toEqual(expected.map((path) => new URL(path, siteConfig.siteUrl).href));
+  });
+});
+
+describe('structured data', () => {
+  interface JsonLdNode {
+    '@type': string;
+    name?: string;
+    url?: string;
+    image?: string;
+    sameAs?: string[];
+    author?: { '@id': string };
+    '@id'?: string;
+  }
+
+  const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+  const block = /<script type="application\/ld\+json">([\s\S]+?)<\/script>/.exec(html)?.[1];
+  const graph = (JSON.parse(block ?? '{}') as { '@graph'?: JsonLdNode[] })['@graph'] ?? [];
+  const person = graph.find((node) => node['@type'] === 'Person');
+  const website = graph.find((node) => node['@type'] === 'WebSite');
+
+  it('describes the owner with the public profile links', () => {
+    expect(person?.name).toBe(profile.name.full);
+    expect(person?.url).toBe(new URL('/', siteConfig.siteUrl).href);
+    expect(person?.sameAs).toEqual(Object.values(profile.links).map((link) => link.href));
+  });
+
+  it('points to an image that exists', () => {
+    const path = new URL(person?.image ?? '', siteConfig.siteUrl).pathname;
+    expect(existsSync(join(PUBLIC_DIR, path))).toBe(true);
+  });
+
+  it('credits the website to the same person', () => {
+    expect(website?.author?.['@id']).toBe(person?.['@id']);
   });
 });
