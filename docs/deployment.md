@@ -8,15 +8,17 @@ time; the steps follow the Cloudflare docs as of December 2026 (links in each st
 
 ## Overview
 
-| Piece                      | Where it lives                                | Set in                           |
-| -------------------------- | --------------------------------------------- | -------------------------------- |
-| Worker `jjdias-portfolio`  | Workers & Pages                               | `wrangler.jsonc` (`name`)        |
-| D1 database                | `joaquindias-contact`, binding `DB`           | `wrangler.jsonc` (`database_id`) |
-| Turnstile sitekey (public) | Build variable `VITE_TURNSTILE_SITE_KEY`      | Workers Builds settings          |
-| Turnstile secret key       | Worker secret `TURNSTILE_SECRET_KEY`          | `wrangler secret put`            |
-| IP hash salt               | Worker secret `IP_HASH_SALT`                  | `wrangler secret put`            |
-| Domain                     | Custom Domain `joaquindias.com`, `www` → apex | Dashboard                        |
-| Email                      | `contact@joaquindias.com` → personal inbox    | Email Routing                    |
+| Piece                      | Where it lives                                   | Set in                           |
+| -------------------------- | ------------------------------------------------ | -------------------------------- |
+| Worker `jjdias-portfolio`  | Workers & Pages                                  | `wrangler.jsonc` (`name`)        |
+| D1 database                | `joaquindias-contact`, binding `DB`              | `wrangler.jsonc` (`database_id`) |
+| Turnstile sitekey (public) | Build variable `VITE_TURNSTILE_SITE_KEY`         | Workers Builds settings          |
+| Turnstile secret key       | Worker secret `TURNSTILE_SECRET_KEY`             | `wrangler secret put`            |
+| IP hash salt               | Worker secret `IP_HASH_SALT`                     | `wrangler secret put`            |
+| Notification recipient     | Worker secret `CONTACT_NOTIFY_TO`                | `wrangler secret put`            |
+| Notification sender        | `notifications@joaquindias.com`, binding `EMAIL` | `wrangler.jsonc` (`send_email`)  |
+| Domain                     | Custom Domain `joaquindias.com`, `www` → apex    | Dashboard                        |
+| Email                      | `contact@joaquindias.com` → personal inbox       | Email Routing                    |
 
 Prerequisite: `joaquindias.com` is an active zone in your Cloudflare account (its nameservers point
 to Cloudflare).
@@ -103,7 +105,10 @@ changing it only resets the rate-limit counters.
 2. Redirect `www` to the apex:
    - DNS → add a **proxied** `AAAA` record `www` → `100::` (a placeholder; the proxy answers).
    - **Rules** → **Redirect Rules** → template **Redirect from WWW to root**: request URL
-     `https://www.*`, target `https://${1}`, status **301**, preserve query string.
+     `https://www.*`, target `https://${1}`, status **301**, preserve query string. If the
+     dashboard warns that `www` is not proxied although the record exists, deploy anyway.
+   - **SSL/TLS** → **Edge Certificates** → turn on **Always Use HTTPS**. The redirect rule only
+     matches `https://`, so this is what sends `http://` (apex and `www`) to HTTPS first.
 3. Optional: once the domain works, disable the `workers.dev` URL in the Worker's
    **Domains & Routes** so the site has a single public address.
 
@@ -117,6 +122,35 @@ verify your personal inbox as a destination address, then create a routing rule
 `contact@joaquindias.com` → **Send to an email** → that destination.
 Docs: [Email Routing addresses](https://developers.cloudflare.com/email-routing/setup/email-routing-addresses/).
 
+Gmail may file forwarded mail as spam while the domain is new: add a filter
+`to:contact@joaquindias.com` → **Never send it to Spam**. A message you send from the destination
+inbox itself is hidden by Gmail (it already sits in Sent), so test from another account.
+Optionally publish a DMARC record (`TXT _dmarc` → `v=DMARC1; p=none;`); step 7b adds one
+automatically if none exists.
+
+## 7b. Email notifications for new contact messages
+
+Every stored message is also emailed to you, with the visitor as Reply-To. The Worker sends it
+through the `EMAIL` binding (Cloudflare Email Sending, in beta; free on the Workers Free plan when
+the recipient is a verified destination address).
+
+1. Dashboard → **Compute** → **Email Service** → **Email Sending** → **Onboard Domain** →
+   `joaquindias.com`, and let Cloudflare add the DNS records (MX/SPF/DKIM on `cf-bounce`, and
+   `_dmarc` if missing). They usually propagate in 5–15 minutes.
+2. Set the recipient, which must be a verified destination address from step 7:
+
+   ```bash
+   npx wrangler secret put CONTACT_NOTIFY_TO   # your personal inbox
+   ```
+
+Without the secret the Worker skips the email and logs a warning; if sending fails (for example,
+the domain is not onboarded yet) it logs the error code. In both cases the message is still stored
+in D1 and the visitor gets a success answer. Locally the binding is simulated: `npm run dev` logs
+the email instead of sending it.
+Docs: [Workers API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/),
+[send bindings](https://developers.cloudflare.com/email-service/configuration/send-bindings/),
+[domains](https://developers.cloudflare.com/email-service/configuration/domains/).
+
 ## 8. Verify
 
 ```bash
@@ -125,7 +159,8 @@ curl -I https://www.joaquindias.com/resume       # 301 → https://joaquindias.c
 ```
 
 Then, in a browser: open `/`, `/project/brewery` and `/resume` directly (SPA fallback), switch to
-Spanish, and send a test message through the form. Check the security headers with
+Spanish, and send a test message through the form; the notification email should arrive within a
+minute. Check the security headers with
 `curl -I https://joaquindias.com/` or [securityheaders.com](https://securityheaders.com/), and
 the browser console for Content Security Policy errors (there should be none). Check it arrived:
 
@@ -167,6 +202,10 @@ npx wrangler d1 execute joaquindias-contact --remote \
       "database_id": "<from wrangler d1 create>",
       "migrations_dir": "migrations",
     },
+  ],
+  // Contact notifications; the recipient is the secret CONTACT_NOTIFY_TO.
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["notifications@joaquindias.com"] },
   ],
 }
 ```

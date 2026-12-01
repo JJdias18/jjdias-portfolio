@@ -19,6 +19,7 @@ store personal data that is not needed, and must keep working if one layer fails
    (`IP_HASH_SALT` secret); the raw IP is never stored. Over the limit: `429` with `Retry-After`.
 4. Turnstile siteverify with the secret key; any error rejects the request (fails closed, `403`).
 5. Insert into D1 and answer `201`.
+6. Email the owner through the `send_email` binding (added 2026-12-01, see below).
 
 The same Zod schema (`shared/schemas/contact.ts`, `zod/mini`) validates in the browser and in the
 Worker. Responses are JSON with `no-store` and `nosniff`.
@@ -28,5 +29,15 @@ Worker. Responses are JSON with `no-store` and `nosniff`.
 - Bots that fill every field never learn they were caught; people only see the Turnstile widget.
 - Rate limiting needs no extra service, at the cost of one indexed query per message.
 - Turnstile tokens are single use, so the client re-creates the widget after every attempt.
-- Messages are stored, not emailed: reading them means querying D1 (a notification could be added
-  later).
+- D1 stays the source of truth: the rate limit counts its rows and it keeps every message even if
+  an email is lost.
+
+## Update 2026-12-01 · email notification
+
+Stored messages are also emailed to the owner (Cloudflare Email Sending, structured `send()`),
+plain text only, with the visitor as Reply-To and control characters stripped from the name.
+The send runs in `ctx.waitUntil` after the insert, so the visitor never waits for it and a failure
+only produces a log line (never the message content). The recipient is the secret
+`CONTACT_NOTIFY_TO`, so no personal address is committed; the binding only allows the sender
+`notifications@joaquindias.com`. Email Sending is in beta: if it changes, the notifier is one
+injected function (`worker/lib/notify.ts`) and can be swapped without touching the handler.
