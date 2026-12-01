@@ -125,7 +125,9 @@ curl -I https://www.joaquindias.com/resume       # 301 → https://joaquindias.c
 ```
 
 Then, in a browser: open `/`, `/project/brewery` and `/resume` directly (SPA fallback), switch to
-Spanish, and send a test message through the form. Check it arrived:
+Spanish, and send a test message through the form. Check the security headers with
+`curl -I https://joaquindias.com/` or [securityheaders.com](https://securityheaders.com/), and
+the browser console for Content Security Policy errors (there should be none). Check it arrived:
 
 ```bash
 npx wrangler d1 execute joaquindias-contact --remote \
