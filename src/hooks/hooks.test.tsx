@@ -1,6 +1,8 @@
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { useRef } from 'react';
+import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useActiveSection } from './useActiveSection';
 import { useCycle } from './useCycle';
 import { useInView } from './useInView';
 import { REDUCED_MOTION_QUERY, useMediaQuery } from './useMediaQuery';
@@ -119,6 +121,63 @@ describe('useCycle', () => {
       vi.advanceTimersByTime(5000);
     });
     expect(result.current[0]).toBe(0);
+  });
+});
+
+function ActiveProbe() {
+  const active = useActiveSection(['intro', 'about']);
+  return <p data-testid="active">{active ?? 'none'}</p>;
+}
+
+function HomeWithSections() {
+  return (
+    <>
+      <section id="intro" />
+      <section id="about" />
+      <Link to="/resume">Resume</Link>
+    </>
+  );
+}
+
+describe('useActiveSection', () => {
+  function renderAt(path: string) {
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <ActiveProbe />
+        <Routes>
+          <Route path="/" element={<HomeWithSections />} />
+          <Route path="/resume" element={<p>Resume page</p>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+  }
+
+  function section(id: string) {
+    const element = document.getElementById(id);
+    if (!element) throw new Error(`missing #${id}`);
+    return element;
+  }
+
+  it('reports the section crossing the middle of the viewport', () => {
+    renderAt('/');
+    expect(screen.getByTestId('active')).toHaveTextContent('none');
+    setIntersecting(section('about'), true);
+    expect(screen.getByTestId('active')).toHaveTextContent('about');
+  });
+
+  it('keeps the last section while the middle of the viewport is between sections', () => {
+    renderAt('/');
+    setIntersecting(section('about'), true);
+    setIntersecting(section('about'), false);
+    expect(screen.getByTestId('active')).toHaveTextContent('about');
+  });
+
+  it('returns null after navigating to a page without those sections', () => {
+    renderAt('/');
+    setIntersecting(section('about'), true);
+    fireEvent.click(screen.getByRole('link', { name: 'Resume' }));
+    expect(screen.getByText('Resume page')).toBeInTheDocument();
+    expect(screen.getByTestId('active')).toHaveTextContent('none');
   });
 });
 
